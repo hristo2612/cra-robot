@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<policy version="0.2.0">
+  <enclaves>
+    <enclave path="/robot/controller_server">
+      <profiles>
+        <profile ns="/" node="controller_server">
+          <topics subscribe="ALLOW">
+            <topic>odom</topic>
+            <topic>plan</topic>
+            <topic>parameter_events</topic>
+          </topics>
+          <topics publish="ALLOW">
+            <topic>cmd_vel</topic>
+            <topic>rosout</topic>
+            <topic>parameter_events</topic>
+          </topics>
+          <actions execute="ALLOW">
+            <action>follow_path</action>
+          </actions>
+          <services reply="ALLOW">
+            <service>~/get_parameters</service>
+            <service>~/set_parameters</service>
+          </services>
+        </profile>
+      </profiles>
+    </enclave>
+    <enclave path="/robot/bt_navigator">
+      <profiles>
+        <profile ns="/" node="bt_navigator">
+          <topics subscribe="ALLOW">
+            <topic>odom</topic>
+            <topic>goal_pose</topic>
+            <topic>parameter_events</topic>
+          </topics>
+          <topics publish="ALLOW">
+            <topic>rosout</topic>
+            <topic>parameter_events</topic>
+          </topics>
+          <actions call="ALLOW">
+            <action>follow_path</action>
+          </actions>
+          <actions execute="ALLOW">
+            <action>navigate_to_pose</action>
+          </actions>
+        </profile>
+      </profiles>
+    </enclave>
+    <enclave path="/robot/map_server">
+      <profiles>
+        <profile ns="/" node="map_server">
+          <topics publish="ALLOW">
+            <topic>map</topic>
+            <topic>rosout</topic>
+            <topic>parameter_events</topic>
+          </topics>
+          <topics subscribe="ALLOW">
+            <topic>parameter_events</topic>
+          </topics>
+          <services reply="ALLOW">
+            <service>map_server/load_map</service>
+          </services>
+        </profile>
+      </profiles>
+    </enclave>
+  </enclaves>
+</policy>

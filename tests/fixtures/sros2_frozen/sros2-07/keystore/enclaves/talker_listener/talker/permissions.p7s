@@ -1,0 +1,93 @@
+MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/x-pkcs7-signature"; micalg="sha-256"; boundary="===============7848850619021170053=="
+
+This is an S/MIME signed message
+
+--===============7848850619021170053==
+Content-Type: text/plain
+
+<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.omg.org/spec/DDS-SECURITY/20170901/omg_shared_ca_permissions.xsd">
+  <permissions>
+    <grant name="/talker_listener/talker">
+      <subject_name>CN=/talker_listener/talker</subject_name>
+      <validity>
+        <not_before>2026-12-01T02:00:00+02:00</not_before>
+        <not_after>2099-12-31T23:59:59+01:00</not_after>
+      </validity>
+      <allow_rule>
+        <domains>
+          <id>0</id>
+        </domains>
+        <publish>
+          <topics>
+            <topic>rt/chatter</topic>
+            <topic>rt/rosout</topic>
+            <topic>rt/parameter_events</topic>
+          </topics>
+        </publish>
+        <subscribe>
+          <topics>
+            <topic>rt/parameter_events</topic>
+          </topics>
+        </subscribe>
+      </allow_rule>
+      <allow_rule>
+        <domains>
+          <id>0</id>
+        </domains>
+        <publish>
+          <topics>
+            <topic>ros_discovery_info</topic>
+          </topics>
+        </publish>
+        <subscribe>
+          <topics>
+            <topic>ros_discovery_info</topic>
+          </topics>
+        </subscribe>
+      </allow_rule>
+      <default>DENY</default>
+    </grant>
+    <grant name="/obsolete/bringup">
+      <subject_name>CN=/obsolete/bringup</subject_name>
+      <validity>
+        <not_before>2016-01-01T00:00:00</not_before>
+        <not_after>2026-01-01T00:00:00</not_after>
+      </validity>
+      <allow_rule>
+        <domains>
+          <id>0</id>
+        </domains>
+        <publish>
+          <topics>
+            <topic>rt/*</topic>
+          </topics>
+        </publish>
+      </allow_rule>
+      <default>ALLOW</default>
+    </grant>
+  </permissions>
+</dds>
+
+--===============7848850619021170053==
+Content-Type: application/x-pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+
+MIICrwYJKoZIhvcNAQcCoIICoDCCApwCAQExDzANBglghkgBZQMEAgEFADALBgkq
+hkiG9w0BBwGgggE/MIIBOzCB4qADAgECAhQDPOkMInS4j9D2I71vyOZV7pee0TAK
+BggqhkjOPQQDAjASMRAwDgYDVQQDDAdzcm9zMkNBMB4XDTI2MTIxODAxMjY1OVoX
+DTM2MTIxNjAxMjY1OVowEjEQMA4GA1UEAwwHc3JvczJDQTBZMBMGByqGSM49AgEG
+CCqGSM49AwEHA0IABFBINH9CRMTzWS9cvXHfdBKUdVUbFmB6aj5E3jg8lHZp8CVx
+4EK5OIBXCMmsZ8W+ppPaVsKHLphNDW09dJgV1sSjFjAUMBIGA1UdEwEB/wQIMAYB
+Af8CAQEwCgYIKoZIzj0EAwIDSAAwRQIgN//DLPHy0i4rTNYnC89sh1ntf9Kx9IlE
+5WtdMRD4cZICIQC11u5ayO/8cmCjF9sGmfwCAeyLBPPUzdLiOUVSax+v8TGCATQw
+ggEwAgEBMCowEjEQMA4GA1UEAwwHc3JvczJDQQIUAzzpDCJ0uI/Q9iO9b8jmVe6X
+ntEwDQYJYIZIAWUDBAIBBQCggZswGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAc
+BgkqhkiG9w0BCQUxDxcNMjYxMjE5MDEyNzAwWjAvBgkqhkiG9w0BCQQxIgQgwByv
+b0Pza2YNqPRN0pKRww0Sff+R5zzAbF8Ivb9W8rEwMAYJKoZIhvcNAQkPMSMwIQYJ
+YIZIAWUDBAEqBglghkgBZQMEARYGCWCGSAFlAwQBAjAKBggqhkjOPQQDAgRGMEQC
+IAUVD0UOmcKz0AcJF2mCdQ1TxSwZZ3LvccWnaDS/UbRtAiA0Wm7S4bk8icgYiCo2
+W1tLT8dpCr/y2d78R3LxbC4LBg==
+
+--===============7848850619021170053==--

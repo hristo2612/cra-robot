@@ -1,0 +1,80 @@
+MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/x-pkcs7-signature"; micalg="sha-256"; boundary="----CD2A051641989574D3ABF720170730EA"
+
+This is an S/MIME signed message
+
+------CD2A051641989574D3ABF720170730EA
+Content-Type: text/plain
+
+<?xml version="1.0" encoding="UTF-8"?>
+<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.omg.org/spec/DDS-Security/20170801/omg_shared_ca_permissions.xsd">
+  <permissions>
+    <grant name="/talker_listener/talker">
+      <subject_name>CN=/talker_listener/talker</subject_name>
+      <validity>
+        <not_before>2026-01-01T00:00:00</not_before>
+        <not_after>2036-01-01T00:00:00</not_after>
+      </validity>
+      <allow_rule>
+        <domains>
+          <id>0</id>
+        </domains>
+        <publish>
+          <topics>
+            <topic>rt/chatter</topic>
+            <topic>rt/rosout</topic>
+            <topic>rt/parameter_events</topic>
+            <topic>rr/talker/get_parametersReply</topic>
+          </topics>
+        </publish>
+        <subscribe>
+          <topics>
+            <topic>rt/parameter_events</topic>
+            <topic>rq/talker/get_parametersRequest</topic>
+          </topics>
+        </subscribe>
+      </allow_rule>
+      <allow_rule>
+        <domains>
+          <id>0</id>
+        </domains>
+        <publish>
+          <topics>
+            <topic>ros_discovery_info</topic>
+          </topics>
+        </publish>
+        <subscribe>
+          <topics>
+            <topic>ros_discovery_info</topic>
+          </topics>
+        </subscribe>
+      </allow_rule>
+      <default>DENY</default>
+    </grant>
+  </permissions>
+</dds>
+
+------CD2A051641989574D3ABF720170730EA
+Content-Type: application/x-pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+
+MIIC7gYJKoZIhvcNAQcCoIIC3zCCAtsCAQExDzANBglghkgBZQMEAgEFADALBgkq
+hkiG9w0BBwGgggFnMIIBYzCCAQmgAwIBAgIUV2TRj0SD8JAjhCFD+89i1p2v4hww
+CgYIKoZIzj0EAwIwFjEUMBIGA1UEAwwLc3JvczJ0ZXN0Q0EwHhcNMjYwMTAxMDAw
+MDAwWhcNMzYwMTAxMDAwMDAwWjAWMRQwEgYDVQQDDAtzcm9zMnRlc3RDQTBZMBMG
+ByqGSM49AgEGCCqGSM49AwEHA0IABJNYIeAlv2PrCbYzBH5L9Jj0FyZNCgcHm8Hz
+emDmK6uJxDSzAsOZxlAExbf6zufXvbTrVftDGZTGwO1dKoNiqD6jNTAzMBIGA1Ud
+EwEB/wQIMAYBAf8CAQEwHQYDVR0OBBYEFJWIUluBE6KLFQjEDh3falY2cudbMAoG
+CCqGSM49BAMCA0gAMEUCIAu3UgwZR7+PjBvUJHCYCUjBI9CF33KA7zb94nOzykF1
+AiEA2TDJC1gRC7ZhvPe1SO9GDEDby5FBlcWcH79lzohyc0sxggFLMIIBRwIBATAu
+MBYxFDASBgNVBAMMC3Nyb3MydGVzdENBAhRXZNGPRIPwkCOEIUP7z2LWna/iHDAN
+BglghkgBZQMEAgEFAKCBrTAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqG
+SIb3DQEJBTEPFw0yNjEyMTkxMDI4MDhaMC8GCSqGSIb3DQEJBDEiBCBrLo8zmqkL
+8fZM6Qw57RJXOqlNplQKleSjSzaFWomCPzBCBgkqhkiG9w0BCQ8xNTAzMAsGCWCG
+SAFlAwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAoG
+CCqGSM49BAMCBEcwRQIhALFeNcCfBbw24BRj4XkaIEDGLdQsIOZuX4gTGd/fNNwj
+AiAsWM1MFdKoJd36cE9Qp91nybET8noNd02oHc/aiDRtDQ==
+
+------CD2A051641989574D3ABF720170730EA--
+

@@ -1,0 +1,13 @@
+<policy version="0.2.0">
+  <enclaves>
+    <enclave path="/talker_listener/talker">
+      <profiles>
+        <profile ns="/" node="talker">
+          <topics publish="ALLOW">
+            <topic>*</topic>
+          </topics>
+        </profile>
+      </profiles>
+    </enclave>
+  </enclaves>
+</policy>

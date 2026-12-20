@@ -1,0 +1,28 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "version": 1,
+ "vulnerabilities": [
+  {
+   "id": "CVE-2026-0001"
+  },
+  {
+   "id": "CVE-2026-0002"
+  },
+  {
+   "id": "GHSA-aaaa-bbbb-cccc"
+  }
+ ],
+ "metadata": {
+  "properties": [
+   {
+    "name": "cra-robot:vex-for-sbom",
+    "value": "demo.cdx.json"
+   },
+   {
+    "name": "cra-robot:vex-for-sbom-serial",
+    "value": "urn:uuid:00000000-0000-4000-8000-000000000001"
+   }
+  ]
+ }
+}

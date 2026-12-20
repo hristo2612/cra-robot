@@ -1,0 +1,13 @@
+# Builds the docs. We plan to add Coverity and fuzzing later.
+# Disabled for now:   - run: coverity scan --all
+name: docs
+on:
+  push:
+    paths:
+      - '!.clang-tidy'
+jobs:
+  docs:
+    runs-on: ubuntu-latest  # zizmor: ignore[unpinned]
+    steps:
+      - uses: actions/checkout@v4
+      - run: make html

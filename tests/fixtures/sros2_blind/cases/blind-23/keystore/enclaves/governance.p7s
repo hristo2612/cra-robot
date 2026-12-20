@@ -1,0 +1,86 @@
+MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/x-pkcs7-signature"; micalg="sha-256"; boundary="----2F0B50A5D77DF9CB9F916A776F3DB6D5"
+
+This is an S/MIME signed message
+
+------2F0B50A5D77DF9CB9F916A776F3DB6D5
+Content-Type: text/plain
+
+<?xml version="1.0" encoding="UTF-8"?>
+<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.omg.org/spec/DDS-Security/20170801/omg_shared_ca_governance.xsd">
+  <domain_access_rules>
+    <domain_rule>
+      <domains>
+        <id_range>
+          <min>0</min>
+        </id_range>
+      </domains>
+      <allow_unauthenticated_participants>false</allow_unauthenticated_participants>
+      <enable_join_access_control>true</enable_join_access_control>
+      <discovery_protection_kind>ENCRYPT</discovery_protection_kind>
+      <liveliness_protection_kind>ENCRYPT</liveliness_protection_kind>
+      <rtps_protection_kind>SIGN</rtps_protection_kind>
+      <topic_access_rules>
+        <topic_rule>
+          <topic_expression>*</topic_expression>
+          <enable_discovery_protection>true</enable_discovery_protection>
+          <enable_liveliness_protection>true</enable_liveliness_protection>
+          <enable_read_access_control>true</enable_read_access_control>
+          <enable_write_access_control>true</enable_write_access_control>
+          <metadata_protection_kind>ENCRYPT</metadata_protection_kind>
+          <data_protection_kind>ENCRYPT</data_protection_kind>
+        </topic_rule>
+      </topic_access_rules>
+    </domain_rule>
+    <!-- old open test network: allow_unauthenticated_participants true, everything NONE -->
+    <domain_rule>
+      <domains>
+        <id_range>
+          <min>200</min>
+          <max>230</max>
+        </id_range>
+      </domains>
+      <allow_unauthenticated_participants>true</allow_unauthenticated_participants>
+      <enable_join_access_control>false</enable_join_access_control>
+      <discovery_protection_kind>NONE</discovery_protection_kind>
+      <liveliness_protection_kind>NONE</liveliness_protection_kind>
+      <rtps_protection_kind>NONE</rtps_protection_kind>
+      <topic_access_rules>
+        <topic_rule>
+          <topic_expression>*</topic_expression>
+          <enable_discovery_protection>false</enable_discovery_protection>
+          <enable_liveliness_protection>false</enable_liveliness_protection>
+          <enable_read_access_control>false</enable_read_access_control>
+          <enable_write_access_control>false</enable_write_access_control>
+          <metadata_protection_kind>NONE</metadata_protection_kind>
+          <data_protection_kind>NONE</data_protection_kind>
+        </topic_rule>
+      </topic_access_rules>
+    </domain_rule>
+  </domain_access_rules>
+</dds>
+
+------2F0B50A5D77DF9CB9F916A776F3DB6D5
+Content-Type: application/x-pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+
+MIIC7QYJKoZIhvcNAQcCoIIC3jCCAtoCAQExDzANBglghkgBZQMEAgEFADALBgkq
+hkiG9w0BBwGgggFmMIIBYjCCAQmgAwIBAgIUKnXepe1bUQfm6/jf4N8yb3J3zFMw
+CgYIKoZIzj0EAwIwFjEUMBIGA1UEAwwLc3JvczJ0ZXN0Q0EwHhcNMjYwMTAxMDAw
+MDAwWhcNMzYwMTAxMDAwMDAwWjAWMRQwEgYDVQQDDAtzcm9zMnRlc3RDQTBZMBMG
+ByqGSM49AgEGCCqGSM49AwEHA0IABBplKyB9rRUW50S2QhgvpJJNUhd8/nYPSy4n
+celBgkqeyo+ZAq8UI95TrnizlIJTAMh2TCnozvyQ0qPcJizRd0CjNTAzMBIGA1Ud
+EwEB/wQIMAYBAf8CAQEwHQYDVR0OBBYEFOZIPWNb8wKc9BpQs1iswj9Cq2oaMAoG
+CCqGSM49BAMCA0cAMEQCID3F7Jd+WFqpS0R2MehxN60syTe/zyvgalCCD5w4+5BT
+AiBbRFa2hwPrWHilBj9ttSJWmYq73Cm33AK4QOjXRA134DGCAUswggFHAgEBMC4w
+FjEUMBIGA1UEAwwLc3JvczJ0ZXN0Q0ECFCp13qXtW1EH5uv43+DfMm9yd8xTMA0G
+CWCGSAFlAwQCAQUAoIGtMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZI
+hvcNAQkFMQ8XDTI2MTIxOTEwMjgwOFowLwYJKoZIhvcNAQkEMSIEIDUK2ZAziVc0
+IDcoU3OEWaAn/2uW3F6jRYLLrTEGE6o1MEIGCSqGSIb3DQEJDzE1MDMwCwYJYIZI
+AWUDBAEqMAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCgYI
+KoZIzj0EAwIERzBFAiEAhh96o5IYvDumcjljg7SXQNY2d9wLdnlz5F6FNEqhPdUC
+IA3A2wPX/Oe4dK3QwlBq6jlABrVxXCXikwcXinNwtZxq
+
+------2F0B50A5D77DF9CB9F916A776F3DB6D5--
+

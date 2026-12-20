@@ -1,0 +1,1690 @@
+{
+ "report_name": "BSI TR-03183-2 v2.0.0 Compliance Report",
+ "subtitle": "Part 2: Software Bill of Materials (SBOM)",
+ "revision": "TR-03183-2 (2.0.0)",
+ "run": {
+  "id": "6fed2b50-472f-48c2-a05d-631bf7c6164c",
+  "generated_at": "2026-12-19T14:41:06Z",
+  "file_name": "/audit/wave2/laneA/oracle/diff_cases/09-identical-noop/old/robot.cdx.json",
+  "compliance_engine_version": "1"
+ },
+ "tool": {
+  "name": "sbomqs",
+  "version": "v2.1.4",
+  "vendor": "Interlynk (support@interlynk.io)"
+ },
+ "summary": {
+  "total_score": 9.76027397260274,
+  "max_score": 10,
+  "required_elements_score": 9.698275862068966,
+  "additional_elements_score": 10,
+  "optional_elements_score": 3.3333333333333335
+ },
+ "sections": [
+  {
+   "section_title": "Definition of SBOM",
+   "section_id": "3.1",
+   "section_data_field": "vuln",
+   "required": true,
+   "element_id": "SBOM",
+   "element_result": "no-vulnerability",
+   "score": 10
+  },
+  {
+   "section_title": "SBOM formats",
+   "section_id": "4",
+   "section_data_field": "specification version",
+   "required": true,
+   "element_id": "SBOM",
+   "element_result": "1.6",
+   "score": 10
+  },
+  {
+   "section_title": "Required SBOM fields",
+   "section_id": "5.2.1",
+   "section_data_field": "creator of SBOM",
+   "required": true,
+   "element_id": "SBOM",
+   "element_result": "https://github.com/turtlebot (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required SBOM fields",
+   "section_id": "5.2.1",
+   "section_data_field": "timestamp",
+   "required": true,
+   "element_id": "SBOM",
+   "element_result": "2026-12-19T11:48:03Z",
+   "score": 10
+  },
+  {
+   "section_title": "Level of Detail",
+   "section_id": "5.2.1",
+   "section_data_field": "dependency graph completeness",
+   "required": true,
+   "element_id": "SBOM",
+   "element_result": "dependency graph incomplete: 8 orphan component(s) found",
+   "score": 5
+  },
+  {
+   "section_title": "Additional SBOM fields",
+   "section_id": "5.3.1",
+   "section_data_field": "SBOM-URI",
+   "required": false,
+   "element_id": "SBOM",
+   "element_result": "urn:uuid:69ce4c65-bab5-53c4-8e8c-f8d5fe6712a0/1",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "components",
+   "required": true,
+   "element_id": "SBOM",
+   "element_result": "present",
+   "score": 10
+  },
+  {
+   "section_title": "Optional SBOM fields",
+   "section_id": "5.4",
+   "section_data_field": "signature",
+   "required": false,
+   "element_id": "SBOM",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Optional SBOM fields",
+   "section_id": "5.4",
+   "section_data_field": "BOM links",
+   "required": false,
+   "element_id": "SBOM",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component creator",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "https://github.com/ros-controls (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component name",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "ros-jazzy-ackermann-steering-controller",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component version",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "4.43.1-1noble.20261105.142124",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "filename",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "ros-jazzy-ackermann-steering-controller_4.43.1-1noble.20261105.142124_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "dependencies on other components",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "no-dependencies (leaf element)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "associated license",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "hash value of deployable component",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "SHA-512: 1f3f2a036b73976660592e073d6a04e9b180532a12a3368b3a4c1fd1622cbc507ce7673f8f730ee94ee7ff5d6220a31d8ca1d343fc4a56e3dc07dba9c75d168d",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "executable property",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "non-executable",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "archive property",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "archive",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "structured property",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "structured",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "source code URI",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "https://github.com/ros-controls/ros2_controllers",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "URI of deployable form",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "http://packages.ros.org/ros2/ubuntu/pool/main/r/ros-jazzy-ackermann-steering-controller/ros-jazzy-ackermann-steering-controller_4.43.1-1noble.20261105.142124_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "other unique identifiers",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "purl: pkg:deb/ros/ros-jazzy-ackermann-steering-controller@4.43.1-1noble.20261105.142124?arch=amd64&distro=noble",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "concluded license",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Optional component fields",
+   "section_id": "5.4.1",
+   "section_data_field": "declared license",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "hash value of source code",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ntroller-4.43.1...142124",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component creator",
+   "required": true,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "https://launchpad.net/ubuntu/+source/assimp (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component name",
+   "required": true,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "libassimp-dev",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component version",
+   "required": true,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "5.3.1+ds-2build1",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "filename",
+   "required": true,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "libassimp-dev_5.3.1+ds-2build1_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "dependencies on other components",
+   "required": true,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "no-dependencies (leaf element)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "associated license",
+   "required": true,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "hash value of deployable component",
+   "required": true,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "SHA-512: c431789bf6e6cf8a94c1c412f7ced0a308054129d4f9cf9cbf1e95c394ceddd5a0190117a81cf744f680cfe89ada4a2abc0407ef3d53db43c0f24a01c6af8471",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "executable property",
+   "required": true,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "non-executable",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "archive property",
+   "required": true,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "archive",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "structured property",
+   "required": true,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "structured",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "source code URI",
+   "required": false,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "URI of deployable form",
+   "required": false,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "http://archive.ubuntu.com/ubuntu/pool/universe/a/assimp/libassimp-dev_5.3.1+ds-2build1_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "other unique identifiers",
+   "required": false,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "purl: pkg:deb/ubuntu/libassimp-dev@5.3.1+ds-2build1?arch=amd64&distro=noble",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "concluded license",
+   "required": false,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Optional component fields",
+   "section_id": "5.4.1",
+   "section_data_field": "declared license",
+   "required": false,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "hash value of source code",
+   "required": false,
+   "element_id": "libassimp-dev-5.3.1+...build1",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component creator",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "https://github.com/ros2 (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component name",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "ros-jazzy-action-msgs",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component version",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "2.0.4-1noble.20261105.051812",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "filename",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "ros-jazzy-action-msgs_2.0.4-1noble.20261105.051812_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "dependencies on other components",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "no-dependencies (leaf element)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "associated license",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "hash value of deployable component",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "SHA-512: 31d2f2de7c4128e3f47e4678a14f07edbf5712ec647088ef58b2a2a62261f7cb1a0eb32dc17c17f03918c6e367d17a0ab83cfafbd02982f397db3d069c6b4d66",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "executable property",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "non-executable",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "archive property",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "archive",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "structured property",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "structured",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "source code URI",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "https://github.com/ros2/rcl_interfaces",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "URI of deployable form",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "http://packages.ros.org/ros2/ubuntu/pool/main/r/ros-jazzy-action-msgs/ros-jazzy-action-msgs_2.0.4-1noble.20261105.051812_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "other unique identifiers",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "purl: pkg:deb/ros/ros-jazzy-action-msgs@2.0.4-1noble.20261105.051812?arch=amd64&distro=noble",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "concluded license",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Optional component fields",
+   "section_id": "5.4.1",
+   "section_data_field": "declared license",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "hash value of source code",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ion-msgs-2.0.4-...051812",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component creator",
+   "required": true,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "https://github.com/turtlebot (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component name",
+   "required": true,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "turtlebot4",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component version",
+   "required": true,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "7fd29fb420e906f3aca4a904adb54b69b11c7c00",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "filename",
+   "required": true,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "turtlebot4-7fd29fb420e906f3aca4a904adb54b69b11c7c00.tar.gz",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "dependencies on other components",
+   "required": true,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "(all dependencies resolved) actions/checkout, turtlebot4_description",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "associated license",
+   "required": true,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "hash value of deployable component",
+   "required": true,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "SHA-512: eed48d75e837ea7c7d722db7db37475442d0ac03163adc2f0744579cf1267bd1112f3e294085c767623600ae57654b84acfaeadf2b6e4d4f95617fd88483b164",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "executable property",
+   "required": true,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "non-executable",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "archive property",
+   "required": true,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "archive",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "structured property",
+   "required": true,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "structured",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "source code URI",
+   "required": false,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "https://github.com/turtlebot/turtlebot4",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "URI of deployable form",
+   "required": false,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "https://codeload.github.com/turtlebot/turtlebot4/tar.gz/7fd29fb420e906f3aca4a904adb54b69b11c7c00",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "other unique identifiers",
+   "required": false,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "purl: pkg:github/turtlebot/turtlebot4@7fd29fb420e906f3aca4a904adb54b69b11c7c00",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "concluded license",
+   "required": false,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Optional component fields",
+   "section_id": "5.4.1",
+   "section_data_field": "declared license",
+   "required": false,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "not-compliant",
+   "score": 0
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "hash value of source code",
+   "required": false,
+   "element_id": "turtlebot4-7fd29f...1c7c00",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component creator",
+   "required": true,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "https://launchpad.net/ubuntu/+source/curl (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component name",
+   "required": true,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "curl",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component version",
+   "required": true,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "8.5.0-2ubuntu10.17",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "filename",
+   "required": true,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "curl_8.5.0-2ubuntu10.17_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "dependencies on other components",
+   "required": true,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "no-dependencies (leaf element)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "associated license",
+   "required": true,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "hash value of deployable component",
+   "required": true,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "SHA-512: e2986047e71b5e39318a12c485c5bbebe643f67ee989e439294d17b4379aa8571096a7bfb006d93fe4ee8266a2d824efb2f3bb9c07eca6cd36ee6087a3ec5b84",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "executable property",
+   "required": true,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "non-executable",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "archive property",
+   "required": true,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "archive",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "structured property",
+   "required": true,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "structured",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "source code URI",
+   "required": false,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "URI of deployable form",
+   "required": false,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.5.0-2ubuntu10.17_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "other unique identifiers",
+   "required": false,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "purl: pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=amd64&distro=noble",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "concluded license",
+   "required": false,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Optional component fields",
+   "section_id": "5.4.1",
+   "section_data_field": "declared license",
+   "required": false,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "hash value of source code",
+   "required": false,
+   "element_id": "curl-8.5.0-...u10.17",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component creator",
+   "required": true,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "https://github.com/turtlebot (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component name",
+   "required": true,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "turtlebot4_description",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component version",
+   "required": true,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "2.1.1",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "filename",
+   "required": true,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "dependencies on other components",
+   "required": true,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "no-dependencies (leaf element)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "associated license",
+   "required": true,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "hash value of deployable component",
+   "required": true,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "executable property",
+   "required": true,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "non-executable",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "archive property",
+   "required": true,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "no archive",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "structured property",
+   "required": true,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "structured",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "source code URI",
+   "required": false,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "https://github.com/turtlebot/turtlebot4",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "URI of deployable form",
+   "required": false,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "other unique identifiers",
+   "required": false,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "purl: pkg:github/turtlebot/turtlebot4@7fd29fb420e906f3aca4a904adb54b69b11c7c00#turtlebot4_description",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "concluded license",
+   "required": false,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Optional component fields",
+   "section_id": "5.4.1",
+   "section_data_field": "declared license",
+   "required": false,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "hash value of source code",
+   "required": false,
+   "element_id": "turtlebot4_d...cription-2.1.1",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component creator",
+   "required": true,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "https://launchpad.net/ubuntu/+source/glslang (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component name",
+   "required": true,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "glslang-dev",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component version",
+   "required": true,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "15.1.0-2~ubuntu0.24.04.2",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "filename",
+   "required": true,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "glslang-dev_15.1.0-2~ubuntu0.24.04.2_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "dependencies on other components",
+   "required": true,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "no-dependencies (leaf element)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "associated license",
+   "required": true,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "hash value of deployable component",
+   "required": true,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "SHA-512: 23c66b1957cf6e8dd8fafede77b3a7cc7a5f4bf67a2450c1498c6e721187a950e84474c9bc0fe6c8e87ac967482f106bcbc2e0cc6ca21d0307a625c40949f7de",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "executable property",
+   "required": true,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "non-executable",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "archive property",
+   "required": true,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "archive",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "structured property",
+   "required": true,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "structured",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "source code URI",
+   "required": false,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "URI of deployable form",
+   "required": false,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "http://archive.ubuntu.com/ubuntu/pool/universe/g/glslang/glslang-dev_15.1.0-2~ubuntu0.24.04.2_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "other unique identifiers",
+   "required": false,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "purl: pkg:deb/ubuntu/glslang-dev@15.1.0-2~ubuntu0.24.04.2?arch=amd64&distro=noble",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "concluded license",
+   "required": false,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Optional component fields",
+   "section_id": "5.4.1",
+   "section_data_field": "declared license",
+   "required": false,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "hash value of source code",
+   "required": false,
+   "element_id": "glslang-dev-15.1.0...4.04.2",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component creator",
+   "required": true,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "https://github.com/actions (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component name",
+   "required": true,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "actions/checkout",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component version",
+   "required": true,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "v2.3.4",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "filename",
+   "required": true,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "checkout-2.3.4.tar.gz",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "dependencies on other components",
+   "required": true,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "no-dependencies (leaf element)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "associated license",
+   "required": true,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "hash value of deployable component",
+   "required": true,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "SHA-512: cdd7f22daca274e2451acd3a0ca7b71353c51234a2b1eb2dedcebeab6b2cc0440b951079b5ba15820d14327da248d214a5fbb42ad2e12765427a9cd9525627e8",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "executable property",
+   "required": true,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "non-executable",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "archive property",
+   "required": true,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "archive",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "structured property",
+   "required": true,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "structured",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "source code URI",
+   "required": false,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "https://github.com/actions/checkout",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "URI of deployable form",
+   "required": false,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "https://codeload.github.com/actions/checkout/tar.gz/v2.3.4",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "other unique identifiers",
+   "required": false,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "purl: pkg:github/actions/checkout@v2.3.4",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "concluded license",
+   "required": false,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Optional component fields",
+   "section_id": "5.4.1",
+   "section_data_field": "declared license",
+   "required": false,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "not-compliant",
+   "score": 0
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "hash value of source code",
+   "required": false,
+   "element_id": "checkout-v2.3.4",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component creator",
+   "required": true,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "https://launchpad.net/ubuntu/+source/cmake (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component name",
+   "required": true,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "cmake",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component version",
+   "required": true,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "3.28.3-1build7",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "filename",
+   "required": true,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "cmake_3.28.3-1build7_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "dependencies on other components",
+   "required": true,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "no-dependencies (leaf element)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "associated license",
+   "required": true,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "hash value of deployable component",
+   "required": true,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "SHA-512: 21af3a66fe798848f71c1bf7e073ed67b6d524214a93a6226cb9b3970fb42eb54d0513c97ec77fd7b1705336e22e41effc0594000f1138d3da05f3f8450e8886",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "executable property",
+   "required": true,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "non-executable",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "archive property",
+   "required": true,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "archive",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "structured property",
+   "required": true,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "structured",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "source code URI",
+   "required": false,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "URI of deployable form",
+   "required": false,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "http://archive.ubuntu.com/ubuntu/pool/main/c/cmake/cmake_3.28.3-1build7_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "other unique identifiers",
+   "required": false,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "purl: pkg:deb/ubuntu/cmake@3.28.3-1build7?arch=amd64&distro=noble",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "concluded license",
+   "required": false,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Optional component fields",
+   "section_id": "5.4.1",
+   "section_data_field": "declared license",
+   "required": false,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "hash value of source code",
+   "required": false,
+   "element_id": "cmake-3.28.3...build7",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component creator",
+   "required": true,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "https://launchpad.net/ubuntu/+source/cppzmq (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component name",
+   "required": true,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "cppzmq-dev",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component version",
+   "required": true,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "4.10.0-1build1",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "filename",
+   "required": true,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "cppzmq-dev_4.10.0-1build1_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "dependencies on other components",
+   "required": true,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "no-dependencies (leaf element)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "associated license",
+   "required": true,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "hash value of deployable component",
+   "required": true,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "SHA-512: f1f2073dcbba399e2972193dc058abb023d5716a59a9110bd44472cf8819b9f6288156862c4c26d4babceea24b9e463c107007da465fcdc7623f3f7eaa02c14f",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "executable property",
+   "required": true,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "non-executable",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "archive property",
+   "required": true,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "archive",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "structured property",
+   "required": true,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "structured",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "source code URI",
+   "required": false,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "URI of deployable form",
+   "required": false,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "http://archive.ubuntu.com/ubuntu/pool/universe/c/cppzmq/cppzmq-dev_4.10.0-1build1_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "other unique identifiers",
+   "required": false,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "purl: pkg:deb/ubuntu/cppzmq-dev@4.10.0-1build1?arch=amd64&distro=noble",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "concluded license",
+   "required": false,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Optional component fields",
+   "section_id": "5.4.1",
+   "section_data_field": "declared license",
+   "required": false,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "compliant",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "hash value of source code",
+   "required": false,
+   "element_id": "cppzmq-dev-4.10.0...build1",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component creator",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "https://github.com/ros-drivers (supplier)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component name",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "ros-jazzy-ackermann-msgs",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "component version",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "2.0.2-6noble.20261105.054428",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "filename",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "ros-jazzy-ackermann-msgs_2.0.2-6noble.20261105.054428_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "dependencies on other components",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "no-dependencies (leaf element)",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "associated license",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "non-compliant",
+   "score": 0
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "hash value of deployable component",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "SHA-512: 824c8163df442ad2690a63810c0e74b3c096895fe4eced589e103c01ccc64d4c2e531bad1d859bfdde1190e0694ce941234606f909a4c6c3cb51b6a147ff1016",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "executable property",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "non-executable",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "archive property",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "archive",
+   "score": 10
+  },
+  {
+   "section_title": "Required component fields",
+   "section_id": "5.2.2",
+   "section_data_field": "structured property",
+   "required": true,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "structured",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "source code URI",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "https://github.com/ros-drivers/ackermann_msgs",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "URI of deployable form",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "http://packages.ros.org/ros2/ubuntu/pool/main/r/ros-jazzy-ackermann-msgs/ros-jazzy-ackermann-msgs_2.0.2-6noble.20261105.054428_amd64.deb",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "other unique identifiers",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "purl: pkg:deb/ros/ros-jazzy-ackermann-msgs@2.0.2-6noble.20261105.054428?arch=amd64&distro=noble",
+   "score": 10
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "concluded license",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "",
+   "score": 0
+  },
+  {
+   "section_title": "Optional component fields",
+   "section_id": "5.4.1",
+   "section_data_field": "declared license",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "non-compliant",
+   "score": 0
+  },
+  {
+   "section_title": "Additional component fields",
+   "section_id": "5.3.2",
+   "section_data_field": "hash value of source code",
+   "required": false,
+   "element_id": "ros-jazzy-ac...ann-msgs-2.0.2-...054428",
+   "element_result": "",
+   "score": 0
+  }
+ ]
+}

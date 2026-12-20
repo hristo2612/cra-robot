@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- ros_args still names the pre-rename enclave; the override above is what rcl uses -->
+  <set_env name="ROS_SECURITY_ENABLE" value="true"/>
+  <set_env name="ROS_SECURITY_STRATEGY" value="Enforce"/>
+  <set_env name="ROS_SECURITY_KEYSTORE" value="./keystore"/>
+  <set_env name="ROS_SECURITY_ENCLAVE_OVERRIDE" value="/talker_listener/talker"/>
+  <node pkg="demo_nodes_cpp" exec="talker" name="talker" ros_args="--enclave /talker_listener/talker_v1"/>
+</launch>

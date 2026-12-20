@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cra-robot"
+version = "1.1.1"
+description = "ROS 2 SBOM stitching, VEX, SROS2 audit and EU CRA / Machinery Regulation technical-file evidence CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Hristo Bogoev" }]
+keywords = ["ros2", "sbom", "vex", "sros2", "cyber-resilience-act", "machinery-regulation", "cyclonedx", "spdx"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = ["pyyaml>=6", "packaging>=23"]
+
+[project.urls]
+Homepage = "https://github.com/hristo2612/cra-robot"
+Repository = "https://github.com/hristo2612/cra-robot"
+Issues = "https://github.com/hristo2612/cra-robot/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "jsonschema>=4"]
+
+[project.scripts]
+cra-robot = "cra_robot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cra_robot = ["data/*", "data/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

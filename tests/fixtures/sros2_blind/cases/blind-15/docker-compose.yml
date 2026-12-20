@@ -1,0 +1,20 @@
+services:
+  nav:
+    image: ros:jazzy-ros-base
+    command: ros2 run nav2_bringup nav --ros-args --enclave /fleet/robot_1/nav
+    environment:
+      ROS_SECURITY_ENABLE: "true"
+      ROS_SECURITY_STRATEGY: Enforce
+      ROS_SECURITY_KEYSTORE: /ks
+    volumes:
+      - ./keystore/:/ks:ro
+  lidar:
+    image: ros:jazzy-ros-base
+    command: ros2 run urg_node urg_node_driver --ros-args --enclave /fleet/robot_1/lidar
+    environment:
+      ROS_SECURITY_ENABLE: "true"
+      ROS_SECURITY_STRATEGY: Enforce
+      ROS_SECURITY_KEYSTORE: /ks
+      ROS_SECURITY_ENCLAVE_OVERRIDE: /fleet/robot_1/lidar
+    volumes:
+      - ./keystore/:/ks:ro

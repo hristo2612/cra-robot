@@ -1,0 +1,1367 @@
+{
+ "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:69ce4c65-bab5-53c4-8e8c-f8d5fe6712a0",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-19T11:48:03Z",
+  "lifecycles": [
+   {
+    "phase": "pre-build"
+   }
+  ],
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "cra-robot",
+     "version": "0.1.0",
+     "description": "ROS 2 / PX4 / Zephyr SBOM stitcher"
+    },
+    {
+     "type": "application",
+     "name": "syft",
+     "version": "1.58.0"
+    },
+    {
+     "type": "application",
+     "name": "trivy",
+     "version": "0.77.0"
+    }
+   ]
+  },
+  "component": {
+   "type": "application",
+   "bom-ref": "pkg:github/turtlebot/turtlebot4@7fd29fb420e906f3aca4a904adb54b69b11c7c00",
+   "name": "turtlebot4",
+   "version": "7fd29fb420e906f3aca4a904adb54b69b11c7c00",
+   "supplier": {
+    "name": "turtlebot",
+    "url": [
+     "https://github.com/turtlebot"
+    ]
+   },
+   "scope": "required",
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "eed48d75e837ea7c7d722db7db37475442d0ac03163adc2f0744579cf1267bd1112f3e294085c767623600ae57654b84acfaeadf2b6e4d4f95617fd88483b164"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0",
+      "acknowledgement": "concluded"
+     }
+    }
+   ],
+   "purl": "pkg:github/turtlebot/turtlebot4@7fd29fb420e906f3aca4a904adb54b69b11c7c00",
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://codeload.github.com/turtlebot/turtlebot4/tar.gz/7fd29fb420e906f3aca4a904adb54b69b11c7c00",
+     "hashes": [
+      {
+       "alg": "SHA-512",
+       "content": "eed48d75e837ea7c7d722db7db37475442d0ac03163adc2f0744579cf1267bd1112f3e294085c767623600ae57654b84acfaeadf2b6e4d4f95617fd88483b164"
+      }
+     ]
+    },
+    {
+     "type": "vcs",
+     "url": "https://github.com/turtlebot/turtlebot4"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "LICENSE",
+      "additionalContext": "license-file: licence text matches Apache-2.0"
+     },
+     {
+      "location": ".git/HEAD",
+      "additionalContext": "git: commit 7fd29fb420e906f3aca4a904adb54b69b11c7c00"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bsi:component:filename",
+     "value": "turtlebot4-7fd29fb420e906f3aca4a904adb54b69b11c7c00.tar.gz"
+    },
+    {
+     "name": "bsi:component:executable",
+     "value": "non-executable"
+    },
+    {
+     "name": "bsi:component:archive",
+     "value": "archive"
+    },
+    {
+     "name": "bsi:component:structured",
+     "value": "structured"
+    },
+    {
+     "name": "cra-robot:license-source",
+     "value": "text of LICENSE"
+    },
+    {
+     "name": "cra-robot:found-by",
+     "value": "git"
+    },
+    {
+     "name": "cra-robot:archive-read",
+     "value": "yes"
+    },
+    {
+     "name": "cra-robot:artifact-form",
+     "value": "git host source archive (tar.gz) of the pinned ref"
+    },
+    {
+     "name": "cra-robot:git-commit",
+     "value": "7fd29fb420e906f3aca4a904adb54b69b11c7c00"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "hash-artifact: https://codeload.github.com/turtlebot/turtlebot4/tar.gz/7fd29fb420e906f3aca4a904adb54b69b11c7c00 (SHA-512 computed by cra-robot from the source archive (7981476 bytes) at 2026-12-19T10:22:02Z)"
+    }
+   ]
+  },
+  "supplier": {
+   "name": "turtlebot",
+   "url": [
+    "https://github.com/turtlebot"
+   ]
+  },
+  "properties": [
+   {
+    "name": "cra-robot:ros-distro",
+    "value": "jazzy (git branch jazzy)"
+   },
+   {
+    "name": "cra-robot:ros-platform",
+    "value": "ubuntu noble"
+   },
+   {
+    "name": "cra-robot:resolution-source",
+    "value": "https://raw.githubusercontent.com/ros/rosdistro/d75a336a1d7c88b4a841ebdaa5bb440ecb0f761a/index-v4.yaml sha256:0066d49ff28c0725bb7938be94f15f6dfcb3b897d4367502f2872f31f514c1b9"
+   },
+   {
+    "name": "cra-robot:resolution-source",
+    "value": "https://raw.githubusercontent.com/ros/rosdistro/d75a336a1d7c88b4a841ebdaa5bb440ecb0f761a/rosdep/base.yaml sha256:722c14cd6d05d448c6ec0ad39673fc6d215ac5dc57e8840f5a8f4d6a43328329"
+   },
+   {
+    "name": "cra-robot:resolution-source",
+    "value": "https://raw.githubusercontent.com/ros/rosdistro/d75a336a1d7c88b4a841ebdaa5bb440ecb0f761a/rosdep/python.yaml sha256:3777cab0535d879ee10de4186865f8827bb32084b16f24e7d5dc9f05e47a03fb"
+   },
+   {
+    "name": "cra-robot:resolution-source",
+    "value": "http://repo.ros2.org/rosdistro_cache/jazzy-cache.yaml.gz sha256:3477b9f972ee1c43d8e4b415133f4aec0c87baa54593fc01e5da5b82387885da"
+   },
+   {
+    "name": "cra-robot:resolution-source",
+    "value": "http://packages.ros.org/ros2/ubuntu/dists/noble/main/binary-amd64/Packages.gz sha256:0380fa399c34cc95752f040b3a7deb359f22e090102796ec29583fb9f135b173"
+   },
+   {
+    "name": "cra-robot:resolution-source",
+    "value": "http://archive.ubuntu.com/ubuntu/dists/noble/main/binary-amd64/Packages.xz sha256:2a6a199e1031a5c279cb346646d594993f35b1c03dd4a82aaa0323980dd92451"
+   },
+   {
+    "name": "cra-robot:resolution-source",
+    "value": "http://archive.ubuntu.com/ubuntu/dists/noble/universe/binary-amd64/Packages.xz sha256:ba9057fa1b91438cc8a1d26808d00c85389fe101d0c1496254df97236405599a"
+   },
+   {
+    "name": "cra-robot:resolution-source",
+    "value": "http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.xz sha256:ea0b9a7c2e73e14d1cadeb6024a7c103ed1187396a209b717965527c63532801"
+   },
+   {
+    "name": "cra-robot:resolution-source",
+    "value": "http://archive.ubuntu.com/ubuntu/dists/noble-updates/universe/binary-amd64/Packages.xz sha256:5984d1a3917eeac914b5f8f3bd5b2fd01b7952f04852837790a132e01354159e"
+   },
+   {
+    "name": "cra-robot:source-path",
+    "value": "/audit/lane3/repos/turtlebot4"
+   }
+  ]
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/ubuntu/cmake@3.28.3-1build7?arch=amd64&distro=noble",
+   "name": "cmake",
+   "version": "3.28.3-1build7",
+   "supplier": {
+    "name": "Ubuntu (Canonical)",
+    "url": [
+     "https://launchpad.net/ubuntu/+source/cmake"
+    ]
+   },
+   "scope": "excluded",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4b0a7f8c0daf27b26b46997d994ae5d1ee7a3d11dfcda9f7627bb1462c162295"
+    },
+    {
+     "alg": "SHA-512",
+     "content": "21af3a66fe798848f71c1bf7e073ed67b6d524214a93a6226cb9b3970fb42eb54d0513c97ec77fd7b1705336e22e41effc0594000f1138d3da05f3f8450e8886"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause",
+      "acknowledgement": "declared"
+     }
+    }
+   ],
+   "purl": "pkg:deb/ubuntu/cmake@3.28.3-1build7?arch=amd64&distro=noble",
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/cmake/cmake_3.28.3-1build7_amd64.deb",
+     "hashes": [
+      {
+       "alg": "SHA-256",
+       "content": "4b0a7f8c0daf27b26b46997d994ae5d1ee7a3d11dfcda9f7627bb1462c162295"
+      },
+      {
+       "alg": "SHA-512",
+       "content": "21af3a66fe798848f71c1bf7e073ed67b6d524214a93a6226cb9b3970fb42eb54d0513c97ec77fd7b1705336e22e41effc0594000f1138d3da05f3f8450e8886"
+      }
+     ]
+    },
+    {
+     "type": "website",
+     "url": "https://cmake.org/"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "rosdep cmake",
+      "additionalContext": "rosdep: rosdep rule for ubuntu noble: apt cmake"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bsi:component:filename",
+     "value": "cmake_3.28.3-1build7_amd64.deb"
+    },
+    {
+     "name": "bsi:component:executable",
+     "value": "non-executable"
+    },
+    {
+     "name": "bsi:component:archive",
+     "value": "archive"
+    },
+    {
+     "name": "bsi:component:structured",
+     "value": "structured"
+    },
+    {
+     "name": "cra-robot:license-source",
+     "value": "debian/copyright (DEP-5) 'Files: *' paragraph of source cmake 3.28.3-1build7 (https://changelogs.ubuntu.com/changelogs/pool/main/c/cmake/cmake_3.28.3-1build7/copyright)"
+    },
+    {
+     "name": "cra-robot:context",
+     "value": "build"
+    },
+    {
+     "name": "cra-robot:found-by",
+     "value": "ubuntu-apt"
+    },
+    {
+     "name": "cra-robot:artifact-form",
+     "value": "Debian package archive (.deb, control metadata inside)"
+    },
+    {
+     "name": "cra-robot:deb-pool-dir",
+     "value": "pool/main/c/cmake"
+    },
+    {
+     "name": "cra-robot:deb-source-package",
+     "value": "cmake"
+    },
+    {
+     "name": "cra-robot:deb-source-version",
+     "value": "3.28.3-1build7"
+    },
+    {
+     "name": "cra-robot:rosdep-key",
+     "value": "cmake"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "ubuntu-apt-index: http://archive.ubuntu.com/ubuntu/dists/noble/main/binary-amd64/Packages.xz (cmake 3.28.3-1build7 Filename pool/main/c/cmake/cmake_3.28.3-1build7_amd64.deb SHA512 21af3a66fe798848...)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "deb-copyright: https://changelogs.ubuntu.com/changelogs/pool/main/c/cmake/cmake_3.28.3-1build7/copyright (Files: * License: BSD-3-clause -> BSD-3-Clause)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/ubuntu/glslang-dev@15.1.0-2~ubuntu0.24.04.2?arch=amd64&distro=noble",
+   "name": "glslang-dev",
+   "version": "15.1.0-2~ubuntu0.24.04.2",
+   "supplier": {
+    "name": "Ubuntu (Canonical)",
+    "url": [
+     "https://launchpad.net/ubuntu/+source/glslang"
+    ]
+   },
+   "scope": "required",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7dcc7d5d8206af0d3e2f1e4f3623cc168efe8521b954372ab3e3b47e1fbda733"
+    },
+    {
+     "alg": "SHA-512",
+     "content": "23c66b1957cf6e8dd8fafede77b3a7cc7a5f4bf67a2450c1498c6e721187a950e84474c9bc0fe6c8e87ac967482f106bcbc2e0cc6ca21d0307a625c40949f7de"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause",
+      "acknowledgement": "declared"
+     }
+    }
+   ],
+   "purl": "pkg:deb/ubuntu/glslang-dev@15.1.0-2~ubuntu0.24.04.2?arch=amd64&distro=noble",
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "http://archive.ubuntu.com/ubuntu/pool/universe/g/glslang/glslang-dev_15.1.0-2~ubuntu0.24.04.2_amd64.deb",
+     "hashes": [
+      {
+       "alg": "SHA-256",
+       "content": "7dcc7d5d8206af0d3e2f1e4f3623cc168efe8521b954372ab3e3b47e1fbda733"
+      },
+      {
+       "alg": "SHA-512",
+       "content": "23c66b1957cf6e8dd8fafede77b3a7cc7a5f4bf67a2450c1498c6e721187a950e84474c9bc0fe6c8e87ac967482f106bcbc2e0cc6ca21d0307a625c40949f7de"
+      }
+     ]
+    },
+    {
+     "type": "website",
+     "url": "https://github.com/KhronosGroup/glslang"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "rosdep glslang-dev",
+      "additionalContext": "rosdep: rosdep rule for ubuntu noble: apt glslang-dev"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bsi:component:filename",
+     "value": "glslang-dev_15.1.0-2~ubuntu0.24.04.2_amd64.deb"
+    },
+    {
+     "name": "bsi:component:executable",
+     "value": "non-executable"
+    },
+    {
+     "name": "bsi:component:archive",
+     "value": "archive"
+    },
+    {
+     "name": "bsi:component:structured",
+     "value": "structured"
+    },
+    {
+     "name": "cra-robot:license-source",
+     "value": "debian/copyright (DEP-5) 'Files: *' paragraph of source glslang 15.1.0-2~ubuntu0.24.04.2 (https://changelogs.ubuntu.com/changelogs/pool/universe/g/glslang/glslang_15.1.0-2~ubuntu0.24.04.2/copyright)"
+    },
+    {
+     "name": "cra-robot:context",
+     "value": "runtime"
+    },
+    {
+     "name": "cra-robot:found-by",
+     "value": "ubuntu-apt"
+    },
+    {
+     "name": "cra-robot:artifact-form",
+     "value": "Debian package archive (.deb, control metadata inside)"
+    },
+    {
+     "name": "cra-robot:deb-pool-dir",
+     "value": "pool/universe/g/glslang"
+    },
+    {
+     "name": "cra-robot:deb-source-package",
+     "value": "glslang"
+    },
+    {
+     "name": "cra-robot:deb-source-version",
+     "value": "15.1.0-2~ubuntu0.24.04.2"
+    },
+    {
+     "name": "cra-robot:rosdep-key",
+     "value": "glslang-dev"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "ubuntu-apt-index: http://archive.ubuntu.com/ubuntu/dists/noble-updates/universe/binary-amd64/Packages.xz (glslang-dev 15.1.0-2~ubuntu0.24.04.2 Filename pool/universe/g/glslang/glslang-dev_15.1.0-2~ubuntu0.24.04.2_amd64.deb SHA512 23c66b1957cf6e8d...)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "deb-copyright: https://changelogs.ubuntu.com/changelogs/pool/universe/g/glslang/glslang_15.1.0-2~ubuntu0.24.04.2/copyright (Files: * License: BSD-3-clause -> BSD-3-Clause)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/ubuntu/libassimp-dev@5.3.1+ds-2build1?arch=amd64&distro=noble",
+   "name": "libassimp-dev",
+   "version": "5.3.1+ds-2build1",
+   "supplier": {
+    "name": "Ubuntu (Canonical)",
+    "url": [
+     "https://launchpad.net/ubuntu/+source/assimp"
+    ]
+   },
+   "scope": "required",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1452eb1c16393c06dde5bc1c9896c2acf792dfbf4a9d2f5c54d5094d9fc57091"
+    },
+    {
+     "alg": "SHA-512",
+     "content": "c431789bf6e6cf8a94c1c412f7ced0a308054129d4f9cf9cbf1e95c394ceddd5a0190117a81cf744f680cfe89ada4a2abc0407ef3d53db43c0f24a01c6af8471"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause",
+      "acknowledgement": "declared"
+     }
+    }
+   ],
+   "purl": "pkg:deb/ubuntu/libassimp-dev@5.3.1+ds-2build1?arch=amd64&distro=noble",
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/assimp/libassimp-dev_5.3.1+ds-2build1_amd64.deb",
+     "hashes": [
+      {
+       "alg": "SHA-256",
+       "content": "1452eb1c16393c06dde5bc1c9896c2acf792dfbf4a9d2f5c54d5094d9fc57091"
+      },
+      {
+       "alg": "SHA-512",
+       "content": "c431789bf6e6cf8a94c1c412f7ced0a308054129d4f9cf9cbf1e95c394ceddd5a0190117a81cf744f680cfe89ada4a2abc0407ef3d53db43c0f24a01c6af8471"
+      }
+     ]
+    },
+    {
+     "type": "website",
+     "url": "https://assimp.org"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "rosdep assimp",
+      "additionalContext": "rosdep: rosdep rule for ubuntu noble: apt libassimp-dev"
+     },
+     {
+      "location": "rosdep assimp-dev",
+      "additionalContext": "rosdep: rosdep rule for ubuntu noble: apt libassimp-dev"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bsi:component:filename",
+     "value": "libassimp-dev_5.3.1+ds-2build1_amd64.deb"
+    },
+    {
+     "name": "bsi:component:executable",
+     "value": "non-executable"
+    },
+    {
+     "name": "bsi:component:archive",
+     "value": "archive"
+    },
+    {
+     "name": "bsi:component:structured",
+     "value": "structured"
+    },
+    {
+     "name": "cra-robot:license-source",
+     "value": "debian/copyright (DEP-5) 'Files: *' paragraph of source assimp 5.3.1+ds-2build1 (https://changelogs.ubuntu.com/changelogs/pool/universe/a/assimp/assimp_5.3.1+ds-2build1/copyright)"
+    },
+    {
+     "name": "cra-robot:context",
+     "value": "runtime"
+    },
+    {
+     "name": "cra-robot:found-by",
+     "value": "ubuntu-apt"
+    },
+    {
+     "name": "cra-robot:artifact-form",
+     "value": "Debian package archive (.deb, control metadata inside)"
+    },
+    {
+     "name": "cra-robot:deb-pool-dir",
+     "value": "pool/universe/a/assimp"
+    },
+    {
+     "name": "cra-robot:deb-source-package",
+     "value": "assimp"
+    },
+    {
+     "name": "cra-robot:deb-source-version",
+     "value": "5.3.1+ds-2build1"
+    },
+    {
+     "name": "cra-robot:rosdep-key",
+     "value": "assimp"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "ubuntu-apt-index: http://archive.ubuntu.com/ubuntu/dists/noble/universe/binary-amd64/Packages.xz (libassimp-dev 5.3.1+ds-2build1 Filename pool/universe/a/assimp/libassimp-dev_5.3.1+ds-2build1_amd64.deb SHA512 c431789bf6e6cf8a...)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "deb-copyright: https://changelogs.ubuntu.com/changelogs/pool/universe/a/assimp/assimp_5.3.1+ds-2build1/copyright (Files: * License: BSD-3-clause -> BSD-3-Clause)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/ubuntu/cppzmq-dev@4.10.0-1build1?arch=amd64&distro=noble",
+   "name": "cppzmq-dev",
+   "version": "4.10.0-1build1",
+   "supplier": {
+    "name": "Ubuntu (Canonical)",
+    "url": [
+     "https://launchpad.net/ubuntu/+source/cppzmq"
+    ]
+   },
+   "scope": "required",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "81375971369a7856a6007a8f4a4b84ecf59a1c03aadb391b204a9100a3909173"
+    },
+    {
+     "alg": "SHA-512",
+     "content": "f1f2073dcbba399e2972193dc058abb023d5716a59a9110bd44472cf8819b9f6288156862c4c26d4babceea24b9e463c107007da465fcdc7623f3f7eaa02c14f"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT",
+      "acknowledgement": "declared"
+     }
+    }
+   ],
+   "purl": "pkg:deb/ubuntu/cppzmq-dev@4.10.0-1build1?arch=amd64&distro=noble",
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "http://archive.ubuntu.com/ubuntu/pool/universe/c/cppzmq/cppzmq-dev_4.10.0-1build1_amd64.deb",
+     "hashes": [
+      {
+       "alg": "SHA-256",
+       "content": "81375971369a7856a6007a8f4a4b84ecf59a1c03aadb391b204a9100a3909173"
+      },
+      {
+       "alg": "SHA-512",
+       "content": "f1f2073dcbba399e2972193dc058abb023d5716a59a9110bd44472cf8819b9f6288156862c4c26d4babceea24b9e463c107007da465fcdc7623f3f7eaa02c14f"
+      }
+     ]
+    },
+    {
+     "type": "website",
+     "url": "https://github.com/zeromq/cppzmq"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "rosdep libzmq3-dev",
+      "additionalContext": "rosdep: rosdep rule for ubuntu noble: apt cppzmq-dev"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bsi:component:filename",
+     "value": "cppzmq-dev_4.10.0-1build1_amd64.deb"
+    },
+    {
+     "name": "bsi:component:executable",
+     "value": "non-executable"
+    },
+    {
+     "name": "bsi:component:archive",
+     "value": "archive"
+    },
+    {
+     "name": "bsi:component:structured",
+     "value": "structured"
+    },
+    {
+     "name": "cra-robot:license-source",
+     "value": "debian/copyright (DEP-5) 'Files: *' paragraph of source cppzmq 4.10.0-1build1 (https://changelogs.ubuntu.com/changelogs/pool/universe/c/cppzmq/cppzmq_4.10.0-1build1/copyright)"
+    },
+    {
+     "name": "cra-robot:context",
+     "value": "runtime"
+    },
+    {
+     "name": "cra-robot:found-by",
+     "value": "ubuntu-apt"
+    },
+    {
+     "name": "cra-robot:artifact-form",
+     "value": "Debian package archive (.deb, control metadata inside)"
+    },
+    {
+     "name": "cra-robot:deb-pool-dir",
+     "value": "pool/universe/c/cppzmq"
+    },
+    {
+     "name": "cra-robot:deb-source-package",
+     "value": "cppzmq"
+    },
+    {
+     "name": "cra-robot:deb-source-version",
+     "value": "4.10.0-1build1"
+    },
+    {
+     "name": "cra-robot:rosdep-key",
+     "value": "libzmq3-dev"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "ubuntu-apt-index: http://archive.ubuntu.com/ubuntu/dists/noble/universe/binary-amd64/Packages.xz (cppzmq-dev 4.10.0-1build1 Filename pool/universe/c/cppzmq/cppzmq-dev_4.10.0-1build1_amd64.deb SHA512 f1f2073dcbba399e...)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "deb-copyright: https://changelogs.ubuntu.com/changelogs/pool/universe/c/cppzmq/cppzmq_4.10.0-1build1/copyright (Files: * License: MIT -> MIT)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=amd64&distro=noble",
+   "name": "curl",
+   "version": "8.5.0-2ubuntu10.17",
+   "supplier": {
+    "name": "Ubuntu (Canonical)",
+    "url": [
+     "https://launchpad.net/ubuntu/+source/curl"
+    ]
+   },
+   "scope": "required",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b981dd27b940902363c8d29a508971b0158e910c80600fed8b4067bad7c52faa"
+    },
+    {
+     "alg": "SHA-512",
+     "content": "e2986047e71b5e39318a12c485c5bbebe643f67ee989e439294d17b4379aa8571096a7bfb006d93fe4ee8266a2d824efb2f3bb9c07eca6cd36ee6087a3ec5b84"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "curl",
+      "acknowledgement": "declared"
+     }
+    }
+   ],
+   "purl": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=amd64&distro=noble",
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.5.0-2ubuntu10.17_amd64.deb",
+     "hashes": [
+      {
+       "alg": "SHA-256",
+       "content": "b981dd27b940902363c8d29a508971b0158e910c80600fed8b4067bad7c52faa"
+      },
+      {
+       "alg": "SHA-512",
+       "content": "e2986047e71b5e39318a12c485c5bbebe643f67ee989e439294d17b4379aa8571096a7bfb006d93fe4ee8266a2d824efb2f3bb9c07eca6cd36ee6087a3ec5b84"
+      }
+     ]
+    },
+    {
+     "type": "website",
+     "url": "https://curl.se/"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "rosdep curl",
+      "additionalContext": "rosdep: rosdep rule for ubuntu noble: apt curl"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bsi:component:filename",
+     "value": "curl_8.5.0-2ubuntu10.17_amd64.deb"
+    },
+    {
+     "name": "bsi:component:executable",
+     "value": "non-executable"
+    },
+    {
+     "name": "bsi:component:archive",
+     "value": "archive"
+    },
+    {
+     "name": "bsi:component:structured",
+     "value": "structured"
+    },
+    {
+     "name": "cra-robot:license-source",
+     "value": "debian/copyright (DEP-5) 'Files: *' paragraph of source curl 8.5.0-2ubuntu10.17 (https://changelogs.ubuntu.com/changelogs/pool/main/c/curl/curl_8.5.0-2ubuntu10.17/copyright)"
+    },
+    {
+     "name": "cra-robot:context",
+     "value": "runtime"
+    },
+    {
+     "name": "cra-robot:found-by",
+     "value": "ubuntu-apt"
+    },
+    {
+     "name": "cra-robot:artifact-form",
+     "value": "Debian package archive (.deb, control metadata inside)"
+    },
+    {
+     "name": "cra-robot:deb-pool-dir",
+     "value": "pool/main/c/curl"
+    },
+    {
+     "name": "cra-robot:deb-source-package",
+     "value": "curl"
+    },
+    {
+     "name": "cra-robot:deb-source-version",
+     "value": "8.5.0-2ubuntu10.17"
+    },
+    {
+     "name": "cra-robot:rosdep-key",
+     "value": "curl"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "ubuntu-apt-index: http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.xz (curl 8.5.0-2ubuntu10.17 Filename pool/main/c/curl/curl_8.5.0-2ubuntu10.17_amd64.deb SHA512 e2986047e71b5e39...)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "deb-copyright: https://changelogs.ubuntu.com/changelogs/pool/main/c/curl/curl_8.5.0-2ubuntu10.17/copyright (Files: * License: curl -> curl)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/ros/ros-jazzy-ackermann-msgs@2.0.2-6noble.20261105.054428?arch=amd64&distro=noble",
+   "name": "ros-jazzy-ackermann-msgs",
+   "version": "2.0.2-6noble.20261105.054428",
+   "description": "ROS 2 jazzy package ackermann_msgs",
+   "supplier": {
+    "name": "ros-drivers",
+    "url": [
+     "https://github.com/ros-drivers"
+    ]
+   },
+   "scope": "required",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bb66176150f63c1958d257038ab1bacce412f491803ae64ed8c6c37181df9aa7"
+    },
+    {
+     "alg": "SHA-512",
+     "content": "824c8163df442ad2690a63810c0e74b3c096895fe4eced589e103c01ccc64d4c2e531bad1d859bfdde1190e0694ce941234606f909a4c6c3cb51b6a147ff1016"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD",
+      "acknowledgement": "declared"
+     }
+    }
+   ],
+   "purl": "pkg:deb/ros/ros-jazzy-ackermann-msgs@2.0.2-6noble.20261105.054428?arch=amd64&distro=noble",
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "http://packages.ros.org/ros2/ubuntu/pool/main/r/ros-jazzy-ackermann-msgs/ros-jazzy-ackermann-msgs_2.0.2-6noble.20261105.054428_amd64.deb",
+     "hashes": [
+      {
+       "alg": "SHA-256",
+       "content": "bb66176150f63c1958d257038ab1bacce412f491803ae64ed8c6c37181df9aa7"
+      },
+      {
+       "alg": "SHA-512",
+       "content": "824c8163df442ad2690a63810c0e74b3c096895fe4eced589e103c01ccc64d4c2e531bad1d859bfdde1190e0694ce941234606f909a4c6c3cb51b6a147ff1016"
+      }
+     ]
+    },
+    {
+     "type": "vcs",
+     "url": "https://github.com/ros-drivers/ackermann_msgs"
+    }
+   ],
+   "properties": [
+    {
+     "name": "bsi:component:filename",
+     "value": "ros-jazzy-ackermann-msgs_2.0.2-6noble.20261105.054428_amd64.deb"
+    },
+    {
+     "name": "bsi:component:executable",
+     "value": "non-executable"
+    },
+    {
+     "name": "bsi:component:archive",
+     "value": "archive"
+    },
+    {
+     "name": "bsi:component:structured",
+     "value": "structured"
+    },
+    {
+     "name": "cra-robot:context",
+     "value": "runtime"
+    },
+    {
+     "name": "cra-robot:found-by",
+     "value": "rosdistro"
+    },
+    {
+     "name": "cra-robot:artifact-form",
+     "value": "Debian package archive (.deb, control metadata inside)"
+    },
+    {
+     "name": "cra-robot:ros-package",
+     "value": "ackermann_msgs"
+    },
+    {
+     "name": "cra-robot:ros-package-version",
+     "value": "2.0.2"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "ros-apt-index: http://packages.ros.org/ros2/ubuntu/dists/noble/main/binary-amd64/Packages.gz (ros-jazzy-ackermann-msgs 2.0.2-6noble.20261105.054428 Filename pool/main/r/ros-jazzy-ackermann-msgs/ros-jazzy-ackermann-msgs_2.0.2-6noble.20261105.054428_amd64.deb SHA256 bb66176150f63c1958d257038ab1bacce412f491803ae64ed8c6c37181df9aa7)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "rosdistro: rosdistro jazzy cache (ackermann_msgs released from repository ackermann_msgs)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "rosdep: rosdistro jazzy cache (rosdep key ackermann_msgs is a released ROS package)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "hash-artifact: http://packages.ros.org/ros2/ubuntu/pool/main/r/ros-jazzy-ackermann-msgs/ros-jazzy-ackermann-msgs_2.0.2-6noble.20261105.054428_amd64.deb (SHA-512 computed by cra-robot from the downloaded file (53480 bytes) at 2026-12-19T09:51:21Z, SHA-256 matched the registry)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/ros/ros-jazzy-ackermann-steering-controller@4.43.1-1noble.20261105.142124?arch=amd64&distro=noble",
+   "name": "ros-jazzy-ackermann-steering-controller",
+   "version": "4.43.1-1noble.20261105.142124",
+   "description": "ROS 2 jazzy package ackermann_steering_controller",
+   "supplier": {
+    "name": "ros-controls",
+    "url": [
+     "https://github.com/ros-controls"
+    ]
+   },
+   "scope": "required",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e24c84478f2534e64362db19daca757496ed488731375a30f5b7686571aaeba2"
+    },
+    {
+     "alg": "SHA-512",
+     "content": "1f3f2a036b73976660592e073d6a04e9b180532a12a3368b3a4c1fd1622cbc507ce7673f8f730ee94ee7ff5d6220a31d8ca1d343fc4a56e3dc07dba9c75d168d"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0",
+      "acknowledgement": "declared"
+     }
+    }
+   ],
+   "purl": "pkg:deb/ros/ros-jazzy-ackermann-steering-controller@4.43.1-1noble.20261105.142124?arch=amd64&distro=noble",
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "http://packages.ros.org/ros2/ubuntu/pool/main/r/ros-jazzy-ackermann-steering-controller/ros-jazzy-ackermann-steering-controller_4.43.1-1noble.20261105.142124_amd64.deb",
+     "hashes": [
+      {
+       "alg": "SHA-256",
+       "content": "e24c84478f2534e64362db19daca757496ed488731375a30f5b7686571aaeba2"
+      },
+      {
+       "alg": "SHA-512",
+       "content": "1f3f2a036b73976660592e073d6a04e9b180532a12a3368b3a4c1fd1622cbc507ce7673f8f730ee94ee7ff5d6220a31d8ca1d343fc4a56e3dc07dba9c75d168d"
+      }
+     ]
+    },
+    {
+     "type": "vcs",
+     "url": "https://github.com/ros-controls/ros2_controllers"
+    }
+   ],
+   "properties": [
+    {
+     "name": "bsi:component:filename",
+     "value": "ros-jazzy-ackermann-steering-controller_4.43.1-1noble.20261105.142124_amd64.deb"
+    },
+    {
+     "name": "bsi:component:executable",
+     "value": "non-executable"
+    },
+    {
+     "name": "bsi:component:archive",
+     "value": "archive"
+    },
+    {
+     "name": "bsi:component:structured",
+     "value": "structured"
+    },
+    {
+     "name": "cra-robot:license-source",
+     "value": "released package.xml of ackermann_steering_controller in the rosdistro jazzy cache"
+    },
+    {
+     "name": "cra-robot:context",
+     "value": "runtime"
+    },
+    {
+     "name": "cra-robot:found-by",
+     "value": "rosdistro"
+    },
+    {
+     "name": "cra-robot:artifact-form",
+     "value": "Debian package archive (.deb, control metadata inside)"
+    },
+    {
+     "name": "cra-robot:ros-package",
+     "value": "ackermann_steering_controller"
+    },
+    {
+     "name": "cra-robot:ros-package-version",
+     "value": "4.43.1"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "ros-apt-index: http://packages.ros.org/ros2/ubuntu/dists/noble/main/binary-amd64/Packages.gz (ros-jazzy-ackermann-steering-controller 4.43.1-1noble.20261105.142124 Filename pool/main/r/ros-jazzy-ackermann-steering-controller/ros-jazzy-ackermann-steering-controller_4.43.1-1noble.20261105.142124_amd64.deb SHA256 e24c84478f2534e64362db19daca757496ed488731375a30f5b7686571aaeba2)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "rosdistro: rosdistro jazzy cache (ackermann_steering_controller released from repository ros2_controllers)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "rosdep: rosdistro jazzy cache (rosdep key ackermann_steering_controller is a released ROS package)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "hash-artifact: http://packages.ros.org/ros2/ubuntu/pool/main/r/ros-jazzy-ackermann-steering-controller/ros-jazzy-ackermann-steering-controller_4.43.1-1noble.20261105.142124_amd64.deb (SHA-512 computed by cra-robot from the downloaded file (51920 bytes) at 2026-12-19T09:49:31Z, SHA-256 matched the registry)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/ros/ros-jazzy-action-msgs@2.0.4-1noble.20261105.051812?arch=amd64&distro=noble",
+   "name": "ros-jazzy-action-msgs",
+   "version": "2.0.4-1noble.20261105.051812",
+   "description": "ROS 2 jazzy package action_msgs",
+   "supplier": {
+    "name": "ros2",
+    "url": [
+     "https://github.com/ros2"
+    ]
+   },
+   "scope": "required",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "594a12ee030c00e70563efb1df2976986ed8087a625da2ea641f89e3670bd951"
+    },
+    {
+     "alg": "SHA-512",
+     "content": "31d2f2de7c4128e3f47e4678a14f07edbf5712ec647088ef58b2a2a62261f7cb1a0eb32dc17c17f03918c6e367d17a0ab83cfafbd02982f397db3d069c6b4d66"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0",
+      "acknowledgement": "declared"
+     }
+    }
+   ],
+   "purl": "pkg:deb/ros/ros-jazzy-action-msgs@2.0.4-1noble.20261105.051812?arch=amd64&distro=noble",
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "http://packages.ros.org/ros2/ubuntu/pool/main/r/ros-jazzy-action-msgs/ros-jazzy-action-msgs_2.0.4-1noble.20261105.051812_amd64.deb",
+     "hashes": [
+      {
+       "alg": "SHA-256",
+       "content": "594a12ee030c00e70563efb1df2976986ed8087a625da2ea641f89e3670bd951"
+      },
+      {
+       "alg": "SHA-512",
+       "content": "31d2f2de7c4128e3f47e4678a14f07edbf5712ec647088ef58b2a2a62261f7cb1a0eb32dc17c17f03918c6e367d17a0ab83cfafbd02982f397db3d069c6b4d66"
+      }
+     ]
+    },
+    {
+     "type": "vcs",
+     "url": "https://github.com/ros2/rcl_interfaces"
+    }
+   ],
+   "properties": [
+    {
+     "name": "bsi:component:filename",
+     "value": "ros-jazzy-action-msgs_2.0.4-1noble.20261105.051812_amd64.deb"
+    },
+    {
+     "name": "bsi:component:executable",
+     "value": "non-executable"
+    },
+    {
+     "name": "bsi:component:archive",
+     "value": "archive"
+    },
+    {
+     "name": "bsi:component:structured",
+     "value": "structured"
+    },
+    {
+     "name": "cra-robot:license-source",
+     "value": "released package.xml of action_msgs in the rosdistro jazzy cache"
+    },
+    {
+     "name": "cra-robot:context",
+     "value": "build,runtime"
+    },
+    {
+     "name": "cra-robot:found-by",
+     "value": "rosdistro"
+    },
+    {
+     "name": "cra-robot:artifact-form",
+     "value": "Debian package archive (.deb, control metadata inside)"
+    },
+    {
+     "name": "cra-robot:ros-package",
+     "value": "action_msgs"
+    },
+    {
+     "name": "cra-robot:ros-package-version",
+     "value": "2.0.4"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "ros-apt-index: http://packages.ros.org/ros2/ubuntu/dists/noble/main/binary-amd64/Packages.gz (ros-jazzy-action-msgs 2.0.4-1noble.20261105.051812 Filename pool/main/r/ros-jazzy-action-msgs/ros-jazzy-action-msgs_2.0.4-1noble.20261105.051812_amd64.deb SHA256 594a12ee030c00e70563efb1df2976986ed8087a625da2ea641f89e3670bd951)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "rosdistro: rosdistro jazzy cache (action_msgs released from repository rcl_interfaces)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "rosdep: rosdistro jazzy cache (rosdep key action_msgs is a released ROS package)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "hash-artifact: http://packages.ros.org/ros2/ubuntu/pool/main/r/ros-jazzy-action-msgs/ros-jazzy-action-msgs_2.0.4-1noble.20261105.051812_amd64.deb (SHA-512 computed by cra-robot from the downloaded file (100222 bytes) at 2026-12-19T09:46:38Z, SHA-256 matched the registry)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:github/actions/checkout@v2.3.4",
+   "name": "actions/checkout",
+   "version": "v2.3.4",
+   "supplier": {
+    "name": "actions",
+    "url": [
+     "https://github.com/actions"
+    ]
+   },
+   "scope": "excluded",
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "cdd7f22daca274e2451acd3a0ca7b71353c51234a2b1eb2dedcebeab6b2cc0440b951079b5ba15820d14327da248d214a5fbb42ad2e12765427a9cd9525627e8"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT",
+      "acknowledgement": "concluded"
+     }
+    }
+   ],
+   "purl": "pkg:github/actions/checkout@v2.3.4",
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://codeload.github.com/actions/checkout/tar.gz/v2.3.4",
+     "hashes": [
+      {
+       "alg": "SHA-512",
+       "content": "cdd7f22daca274e2451acd3a0ca7b71353c51234a2b1eb2dedcebeab6b2cc0440b951079b5ba15820d14327da248d214a5fbb42ad2e12765427a9cd9525627e8"
+      }
+     ]
+    },
+    {
+     "type": "vcs",
+     "url": "https://github.com/actions/checkout"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": ".github/workflows/ci.yml",
+      "line": 10,
+      "additionalContext": "workflows: uses: actions/checkout@v2.3.4"
+     },
+     {
+      "location": ".github/workflows/ci.yml",
+      "additionalContext": "syft: actions/checkout v2.3.4"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bsi:component:filename",
+     "value": "checkout-2.3.4.tar.gz"
+    },
+    {
+     "name": "bsi:component:executable",
+     "value": "non-executable"
+    },
+    {
+     "name": "bsi:component:archive",
+     "value": "archive"
+    },
+    {
+     "name": "bsi:component:structured",
+     "value": "structured"
+    },
+    {
+     "name": "cra-robot:license-source",
+     "value": "text of LICENSE in the source archive at revision v2.3.4"
+    },
+    {
+     "name": "cra-robot:context",
+     "value": "ci"
+    },
+    {
+     "name": "cra-robot:found-by",
+     "value": "syft,workflows"
+    },
+    {
+     "name": "cra-robot:archive-hash-note",
+     "value": "ref v2.3.4 is a movable tag or branch: the SHA-512 is of what it pointed to at 2026-12-19T10:21:58Z"
+    },
+    {
+     "name": "cra-robot:archive-read",
+     "value": "yes"
+    },
+    {
+     "name": "cra-robot:artifact-form",
+     "value": "git host source archive (tar.gz) of the pinned ref"
+    },
+    {
+     "name": "cra-robot:pinned",
+     "value": "tag or branch (mutable)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "hash-artifact: https://codeload.github.com/actions/checkout/tar.gz/v2.3.4 (SHA-512 computed by cra-robot from the source archive (272454 bytes) at 2026-12-19T10:21:58Z)"
+    },
+    {
+     "name": "cra-robot:evidence",
+     "value": "license-file: https://codeload.github.com/actions/checkout/tar.gz/v2.3.4 (LICENSE in the archive matches MIT (sha256 3e855ffa704114a51628ef8f0bf3aeb41728adf9d9070e263bf58aa5640b0eb5))"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:github/turtlebot/turtlebot4@7fd29fb420e906f3aca4a904adb54b69b11c7c00#turtlebot4_description",
+   "name": "turtlebot4_description",
+   "version": "2.1.1",
+   "description": "Turtlebot4 Description package",
+   "supplier": {
+    "name": "turtlebot",
+    "url": [
+     "https://github.com/turtlebot"
+    ]
+   },
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0",
+      "acknowledgement": "declared"
+     }
+    }
+   ],
+   "purl": "pkg:github/turtlebot/turtlebot4@7fd29fb420e906f3aca4a904adb54b69b11c7c00#turtlebot4_description",
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/turtlebot/turtlebot4"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "turtlebot4_description/package.xml",
+      "additionalContext": "package.xml: ROS package turtlebot4_description 2.1.1 format 3"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bsi:component:executable",
+     "value": "non-executable"
+    },
+    {
+     "name": "bsi:component:archive",
+     "value": "no archive"
+    },
+    {
+     "name": "bsi:component:structured",
+     "value": "structured"
+    },
+    {
+     "name": "cra-robot:license-source",
+     "value": "turtlebot4_description/package.xml <license>"
+    },
+    {
+     "name": "cra-robot:context",
+     "value": "build"
+    },
+    {
+     "name": "cra-robot:found-by",
+     "value": "package.xml"
+    },
+    {
+     "name": "cra-robot:artifact-form",
+     "value": "ROS 2 package source folder (package.xml manifest)"
+    },
+    {
+     "name": "cra-robot:package-xml-line-count",
+     "value": "28"
+    },
+    {
+     "name": "cra-robot:ros-build-type",
+     "value": "ament_cmake"
+    },
+    {
+     "name": "cra-robot:ros-package-path",
+     "value": "turtlebot4_description"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lodash",
+   "version": "4.17.21",
+   "purl": "pkg:npm/lodash@4.17.21",
+   "bom-ref": "pkg:npm/lodash@4.17.21"
+  },
+  {
+   "type": "library",
+   "name": "lodash",
+   "version": "4.17.11",
+   "purl": "pkg:npm/lodash@4.17.11",
+   "bom-ref": "pkg:npm/lodash@4.17.11"
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "pkg:github/turtlebot/turtlebot4@7fd29fb420e906f3aca4a904adb54b69b11c7c00",
+   "dependsOn": [
+    "pkg:github/actions/checkout@v2.3.4",
+    "pkg:github/turtlebot/turtlebot4@7fd29fb420e906f3aca4a904adb54b69b11c7c00#turtlebot4_description"
+   ]
+  },
+  {
+   "ref": "pkg:deb/ros/ros-jazzy-ackermann-msgs@2.0.2-6noble.20261105.054428?arch=amd64&distro=noble",
+   "dependsOn": []
+  },
+  {
+   "ref": "pkg:deb/ros/ros-jazzy-ackermann-steering-controller@4.43.1-1noble.20261105.142124?arch=amd64&distro=noble",
+   "dependsOn": []
+  },
+  {
+   "ref": "pkg:deb/ros/ros-jazzy-action-msgs@2.0.4-1noble.20261105.051812?arch=amd64&distro=noble",
+   "dependsOn": []
+  },
+  {
+   "ref": "pkg:deb/ubuntu/cmake@3.28.3-1build7?arch=amd64&distro=noble",
+   "dependsOn": []
+  },
+  {
+   "ref": "pkg:deb/ubuntu/cppzmq-dev@4.10.0-1build1?arch=amd64&distro=noble",
+   "dependsOn": []
+  },
+  {
+   "ref": "pkg:deb/ubuntu/curl@8.5.0-2ubuntu10.17?arch=amd64&distro=noble",
+   "dependsOn": []
+  },
+  {
+   "ref": "pkg:deb/ubuntu/glslang-dev@15.1.0-2~ubuntu0.24.04.2?arch=amd64&distro=noble",
+   "dependsOn": []
+  },
+  {
+   "ref": "pkg:deb/ubuntu/libassimp-dev@5.3.1+ds-2build1?arch=amd64&distro=noble",
+   "dependsOn": []
+  },
+  {
+   "ref": "pkg:github/actions/checkout@v2.3.4",
+   "dependsOn": []
+  },
+  {
+   "ref": "pkg:github/turtlebot/turtlebot4@7fd29fb420e906f3aca4a904adb54b69b11c7c00#turtlebot4_description",
+   "dependsOn": []
+  }
+ ]
+}

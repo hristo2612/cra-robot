@@ -1,0 +1,9 @@
+<launch>
+  <!-- Relative paths are relative to this deployment folder. -->
+  <set_env name="ROS_SECURITY_KEYSTORE" value="keystore"/>
+  <set_env name="ROS_SECURITY_ENABLE" value="true"/>
+  <set_env name="ROS_SECURITY_STRATEGY" value="Enforce"/>
+  <node pkg="nav2_controller" exec="controller_server" name="controller_server" ros_args="--enclave /robot/controller_server"/>
+  <node pkg="nav2_bt_navigator" exec="bt_navigator" name="bt_navigator" ros_args="--enclave /robot/bt_navigator"/>
+  <node pkg="nav2_map_server" exec="map_server" name="map_server" ros_args="--enclave /robot/map_server"/>
+</launch>

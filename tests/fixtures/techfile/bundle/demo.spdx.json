@@ -1,0 +1,31 @@
+{
+ "spdxVersion": "SPDX-2.3",
+ "SPDXID": "SPDXRef-DOCUMENT",
+ "name": "demo_robot",
+ "packages": [
+  {
+   "SPDXID": "SPDXRef-0",
+   "name": "demo_robot"
+  },
+  {
+   "SPDXID": "SPDXRef-1",
+   "name": "libfoo"
+  },
+  {
+   "SPDXID": "SPDXRef-2",
+   "name": "libfoo-dev"
+  },
+  {
+   "SPDXID": "SPDXRef-3",
+   "name": "requests"
+  },
+  {
+   "SPDXID": "SPDXRef-4",
+   "name": "checkout"
+  },
+  {
+   "SPDXID": "SPDXRef-5",
+   "name": "ruby"
+  }
+ ]
+}

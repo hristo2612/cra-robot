@@ -1,0 +1,194 @@
+{
+  "benchmark": "blind-sros2-v1",
+  "reference_date": "2026-12-19T00:00:00Z",
+  "codes": [
+    "SROS2-PERM-WILDCARD",
+    "SROS2-PERM-DEFAULT-ALLOW",
+    "SROS2-GRANT-EXPIRED",
+    "SROS2-GOV-NO-ENCRYPT",
+    "SROS2-GOV-NO-AUTH",
+    "SROS2-GOV-NO-ACCESS-CONTROL",
+    "SROS2-CERT-EXPIRED",
+    "SROS2-CERT-EXPIRING",
+    "SROS2-P7S-MISSING",
+    "SROS2-P7S-MISMATCH",
+    "SROS2-ENV-DISABLED",
+    "SROS2-ENV-PERMISSIVE",
+    "SROS2-ENV-KEYSTORE-MISMATCH",
+    "SROS2-KEY-PERMS"
+  ],
+  "cases": [
+    {
+      "id": "blind-01",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-GOV-NO-ACCESS-CONTROL"
+      ],
+      "title": "topic_rule rt/chatter (write access control false) follows rt/*, which is neither * nor the same expression, so it is effective"
+    },
+    {
+      "id": "blind-02",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-PERM-WILDCARD"
+      ],
+      "title": "talker allow_rule publishes rt/chatter only into partition fleet/robot_[0-9] (a [ glob); its deny_rule wildcards are not findings"
+    },
+    {
+      "id": "blind-03",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "talker wildcards sit only in a deny_rule; the expired default-ALLOW wildcard grant in the same file is for the listener subject"
+    },
+    {
+      "id": "blind-04",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "launch ros_args names a missing enclave, but a non-empty ROS_SECURITY_ENCLAVE_OVERRIDE wins and names /talker_listener/talker"
+    },
+    {
+      "id": "blind-05",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-P7S-MISSING"
+      ],
+      "title": "listener governance.p7s symlink points to ../governance.p7s, one directory short, so it dangles"
+    },
+    {
+      "id": "blind-06",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "title": "runtime.env sets ROS_SECURITY_ENABLE=\"true\"; env files keep the quotes, so the value is not exactly true"
+    },
+    {
+      "id": "blind-07",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "weak domain_rule for id 150 is covered by the union of 0..99 and 100..(no max); a weak duplicate rt/chatter topic_rule is shadowed"
+    },
+    {
+      "id": "blind-08",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "talker key.pem deployed 0640 (no other bits; disk mode differs); the only 0644 key is under archive/"
+    },
+    {
+      "id": "blind-09",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "runtime.env bad values only in comments; ROS_SECURITY_KEYSTORE=./archive/../keystore resolves to the keystore; archive/ holds an expired CA and old env"
+    },
+    {
+      "id": "blind-10",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-GOV-NO-ENCRYPT"
+      ],
+      "title": "second domain_rule 50..(no max) still covers 101..232 first, so its data_protection_kind SIGN_WITH_ORIGIN_AUTHENTICATION is effective"
+    },
+    {
+      "id": "blind-11",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "weak rt/debug/* topic_rule follows *, so it is shadowed; discovery SIGN_WITH_ORIGIN_AUTHENTICATION, liveliness and rtps SIGN are allowed"
+    },
+    {
+      "id": "blind-12",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-GOV-NO-AUTH"
+      ],
+      "title": "domain_rule for id 7 with allow_unauthenticated_participants true comes before the strong 0..230 rule, so it is effective"
+    },
+    {
+      "id": "blind-13",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "separate identity and permissions CAs; a regular-file copy of governance.p7s; one p7s made with openssl cms; XML comments quote bad values"
+    },
+    {
+      "id": "blind-14",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-ENV-KEYSTORE-MISMATCH",
+        "SROS2-KEY-PERMS"
+      ],
+      "title": "CA key keystore/private/ca.key.pem deployed 0644; compose ROS_SECURITY_ENCLAVE_OVERRIDE=/talker_listener (a folder without cert.pem) wins over a valid --enclave"
+    },
+    {
+      "id": "blind-15",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "env file, two compose services and a launch file all secure, with trailing-slash keystore paths and three-level enclave names"
+    },
+    {
+      "id": "blind-16",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "compose YAML-quoted \"true\"/'true'; volume ./current (symlink to keystore); empty ROS_SECURITY_ENCLAVE_OVERRIDE falls back to a valid --enclave"
+    },
+    {
+      "id": "blind-17",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-P7S-MISMATCH",
+        "SROS2-PERM-DEFAULT-ALLOW"
+      ],
+      "title": "talker permissions.p7s verifies but signs a copy whose grant default is ALLOW; permissions.xml beside it says DENY"
+    },
+    {
+      "id": "blind-18",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-CERT-EXPIRING"
+      ],
+      "title": "separate permissions CA with notAfter 2027-01-18T00:00:00Z, exactly 30 days after the reference date"
+    },
+    {
+      "id": "blind-19",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-GRANT-EXPIRED"
+      ],
+      "title": "listener grant not_after 2026-12-19T01:30:00+02:00 is 2026-12-18T23:30Z, before the reference date"
+    },
+    {
+      "id": "blind-20",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "talker cert ends 2027-01-19 (31 days after); its grant ends 2026-12-18T23:30:00-02:00 = 2026-12-19T01:30Z, not before the reference date"
+    },
+    {
+      "id": "blind-21",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-ENV-KEYSTORE-MISMATCH",
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "title": "compose mounts ./keystore/enclaves (not the keystore) at the ROS_SECURITY_KEYSTORE path; the launch file sets ROS_SECURITY_STRATEGY=enforce"
+    },
+    {
+      "id": "blind-22",
+      "class": "broken",
+      "expected_codes": [
+        "SROS2-CERT-EXPIRED",
+        "SROS2-GRANT-EXPIRED"
+      ],
+      "title": "listener cert notAfter 2026-12-18T23:59:59Z and its grant not_after 2026-12-18T23:59:59, one second before the reference date"
+    },
+    {
+      "id": "blind-23",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "all-weak domain_rule 200..230 comes after a 0..(no max) rule covering every domain id, so it is shadowed"
+    },
+    {
+      "id": "blind-24",
+      "class": "clean",
+      "expected_codes": [],
+      "title": "applicable grant is the strict one written \"CN = /talker_listener/talker\"; the default-ALLOW wildcard grant is for /talker_listener/talker_debug"
+    }
+  ]
+}

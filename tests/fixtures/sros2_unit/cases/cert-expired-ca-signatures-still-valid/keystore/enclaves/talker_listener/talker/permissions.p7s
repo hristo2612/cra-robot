@@ -1,0 +1,72 @@
+MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg="sha-256"; boundary="----D150AB374360253D46A521E26692C9EB"
+
+This is an S/MIME signed message
+
+------D150AB374360253D46A521E26692C9EB
+Content-Type: text/plain
+
+<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.omg.org/spec/DDS-SECURITY/20170901/omg_shared_ca_permissions.xsd">
+  <permissions>
+    <grant name="/talker_listener/talker">
+      <subject_name>CN=/talker_listener/talker</subject_name>
+      <validity>
+        <not_before>2026-12-18T01:27:08</not_before>
+        <not_after>2036-12-16T01:27:08</not_after>
+      </validity>
+      <allow_rule>
+        <domains>
+          <id>0</id>
+        </domains>
+        <publish>
+          <topics>
+            <topic>rt/chatter</topic>
+            <topic>rt/rosout</topic>
+            <topic>rt/parameter_events</topic>
+          </topics>
+        </publish>
+        <subscribe>
+          <topics>
+            <topic>rt/parameter_events</topic>
+          </topics>
+        </subscribe>
+      </allow_rule>
+      <allow_rule>
+        <domains>
+          <id>0</id>
+        </domains>
+        <publish>
+          <topics>
+            <topic>ros_discovery_info</topic>
+          </topics>
+        </publish>
+        <subscribe>
+          <topics>
+            <topic>ros_discovery_info</topic>
+          </topics>
+        </subscribe>
+      </allow_rule>
+      <default>DENY</default>
+    </grant>
+  </permissions>
+</dds>
+
+------D150AB374360253D46A521E26692C9EB
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+
+MIICCAYJKoZIhvcNAQcCoIIB+TCCAfUCAQExDTALBglghkgBZQMEAgEwCwYJKoZI
+hvcNAQcBoIIBTDCCAUgwge+gAwIBAgICUQIwCgYIKoZIzj0EAwIwEjEQMA4GA1UE
+AwwHc3JvczJDQTAeFw0yNTAxMDEwMDAwMDBaFw0yNjExMDEwMDAwMDBaMBIxEDAO
+BgNVBAMMB3Nyb3MyQ0EwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ67NbFP0Pt
+lBysa484VNlvN9v0M6X13QnrTRa5daj402N+XnWFJQKpPAqmpp6h3N3d3xGIwcwl
+ix++AoNq1dziozUwMzASBgNVHRMBAf8ECDAGAQH/AgEBMB0GA1UdDgQWBBScEjt5
+0vywuFoBL7WPAtPN7tlfODAKBggqhkjOPQQDAgNIADBFAiBzX1h9FVPpNsEka3Xx
+K0BqfK6TEtmTZ5YT8g2IG/7H0AIhALTfwu2kbxnc4AWmPpJLwaaHJ3PN5Hpr35BL
+Jdbxawd0MYGDMIGAAgEBMBgwEjEQMA4GA1UEAwwHc3JvczJDQQICUQIwCwYJYIZI
+AWUDBAIBMAoGCCqGSM49BAMCBEgwRgIhAPcPliRYM4tvFzzj2ntO5VmSS1cVWnsk
+hNc3VPeT3/ksAiEAoUvQxemBWiCg21zjjKgisjv+w/rAQQZ8KUM+xlkxIkQ=
+
+------D150AB374360253D46A521E26692C9EB--
+

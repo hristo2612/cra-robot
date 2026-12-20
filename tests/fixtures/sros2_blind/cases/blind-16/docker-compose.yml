@@ -1,0 +1,20 @@
+services:
+  talker:
+    image: ros:jazzy-ros-base
+    command: ros2 run demo_nodes_cpp talker --ros-args --enclave /talker_listener/talker
+    environment:
+      ROS_SECURITY_ENABLE: "true"
+      ROS_SECURITY_STRATEGY: "Enforce"
+      ROS_SECURITY_KEYSTORE: /sros2_keystore
+      ROS_SECURITY_ENCLAVE_OVERRIDE: ""
+    volumes:
+      - ./current:/sros2_keystore:ro
+  listener:
+    image: ros:jazzy-ros-base
+    command: ros2 run demo_nodes_cpp listener --ros-args --enclave /talker_listener/listener
+    environment:
+      ROS_SECURITY_ENABLE: 'true'
+      ROS_SECURITY_STRATEGY: Enforce
+      ROS_SECURITY_KEYSTORE: /sros2_keystore
+    volumes:
+      - ./keystore:/sros2_keystore:ro

@@ -1,0 +1,206 @@
+# Reusable workflow: EU CRA / Machinery Regulation evidence for a ROS 2 repository.
+#
+# Call it from another repository, pinned to a commit of cra-robot:
+#
+#   jobs:
+#     cra:
+#       uses: <owner>/cra-robot/.github/workflows/cra-robot.yml@<commit sha>
+#       with:
+#         ros-distro: jazzy
+#         cra-robot-spec: git+https://github.com/<owner>/cra-robot@<the same commit sha>
+#
+# It writes a CycloneDX 1.6 + SPDX 2.3 SBOM, an OpenVEX + CycloneDX VEX file,
+# a read-only SROS2 audit (when sros2-path is given) and an evidence-linked
+# technical file, and uploads them as one artifact, also when a step fails.
+# A failing SROS2 audit fails the job only after the evidence is uploaded.
+#
+# SARIF 2.1.0 (GitHub code scanning): the VEX and SROS2 steps also write
+# sarif/*.sarif into the artifact. Uploading them to code scanning needs
+# security-events: write, and a called workflow may never ask for more than its
+# caller grants, so this workflow keeps contents: read and the upload is a
+# separate opt-in workflow in this folder:
+#
+#   jobs:
+#     cra:
+#       uses: <owner>/cra-robot/.github/workflows/cra-robot.yml@<commit sha>
+#       with: { cra-robot-spec: "git+https://github.com/<owner>/cra-robot@<commit sha>" }
+#     code-scanning:
+#       needs: cra
+#       if: ${{ always() }}
+#       permissions: { contents: read, actions: read, security-events: write }
+#       uses: <owner>/cra-robot/.github/workflows/cra-robot-code-scanning.yml@<commit sha>
+#
+# Supply chain: cra-robot is not on PyPI, and this workflow never installs a
+# package name it does not own. cra-robot-spec is required when the checked-out
+# repository is not cra-robot itself. Scanner binaries are fetched at pinned
+# versions and checked against the SHA-256 values below before they run.
+# Third-party actions are pinned by commit SHA (the tag is in the comment).
+# Caller inputs reach shell only through env:, never by ${{ }} in run:.
+name: cra-robot
+
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Folder of the caller repository to describe
+        type: string
+        default: "."
+      ros-distro:
+        description: ROS 2 distribution for rosdep resolution (auto reads Dockerfiles, CI files, branch)
+        type: string
+        default: auto
+      product-name:
+        type: string
+        default: ""
+      sros2-path:
+        description: Folder holding an SROS2 keystore project to audit (empty = skip)
+        type: string
+        default: ""
+      cra-robot-spec:
+        description: >-
+          pip requirement that installs cra-robot, pinned to a commit, e.g.
+          git+https://github.com/<owner>/cra-robot@<commit sha>. Required unless the
+          checked-out repository is cra-robot itself (then it is installed from the checkout).
+        type: string
+        default: ""
+      fail-on-sros2-findings:
+        type: boolean
+        default: true
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+env:
+  SYFT_VERSION: "1.58.0"
+  SYFT_SHA256: "8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8"
+  TRIVY_VERSION: "0.77.0"
+  TRIVY_SHA256: "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
+  OSV_VERSION: "2.7.0"
+  OSV_SHA256: "160c6253e2922e9e0a6a9771c5c4c40a4b3c6090b34a3cdd5e80c96cc2e4218b"
+  OUT: cra-robot-evidence
+
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Restore cra-robot lookup cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/cra-robot-cache
+          key: cra-robot-${{ runner.os }}-${{ github.sha }}
+          restore-keys: cra-robot-${{ runner.os }}-
+
+      - name: Install cra-robot
+        shell: bash
+        env:
+          CRA_ROBOT_SPEC: ${{ inputs.cra-robot-spec }}
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          if [ -n "$CRA_ROBOT_SPEC" ]; then
+            python -m pip install "$CRA_ROBOT_SPEC"
+          elif [ -f pyproject.toml ] && grep -qx 'name = "cra-robot"' pyproject.toml; then
+            python -m pip install .   # this repository is cra-robot itself
+          else
+            echo "::error::Set cra-robot-spec to a pinned source, e.g. git+https://github.com/<owner>/cra-robot@<commit sha>. cra-robot is not on PyPI and this workflow does not install a package name it does not own."
+            exit 1
+          fi
+          cra-robot --version
+
+      - name: Install pinned scanners (checksums verified)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools"
+          curl -fsSLo syft.tgz "https://github.com/anchore/syft/releases/download/v${SYFT_VERSION}/syft_${SYFT_VERSION}_linux_amd64.tar.gz"
+          echo "${SYFT_SHA256}  syft.tgz" | sha256sum -c -
+          curl -fsSLo trivy.tgz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy.tgz" | sha256sum -c -
+          curl -fsSLo osv-scanner "https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}/osv-scanner_linux_amd64"
+          echo "${OSV_SHA256}  osv-scanner" | sha256sum -c -
+          tar -xzf syft.tgz syft && tar -xzf trivy.tgz trivy && chmod +x osv-scanner
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+
+      - name: SBOM (CycloneDX 1.6 + SPDX 2.3)
+        shell: bash
+        env:
+          TARGET: ${{ inputs.path || '.' }}
+          ROS_DISTRO_IN: ${{ inputs.ros-distro || 'auto' }}
+          PRODUCT_NAME: ${{ inputs.product-name }}
+        run: |
+          set -euo pipefail
+          args=(--ros-distro "$ROS_DISTRO_IN" --syft "$(command -v syft)" --trivy "$(command -v trivy)"
+                --cache "$RUNNER_TEMP/cra-robot-cache" --hash-artifacts --hash-git-archives)
+          if [ -n "$PRODUCT_NAME" ]; then args+=(--name "$PRODUCT_NAME"); fi
+          cra-robot sbom "$TARGET" -o "$OUT" "${args[@]}"
+
+      - name: VEX (osv-scanner + OSV by source package and git commit -> OpenVEX + CycloneDX VEX + SARIF)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUT/sarif"
+          for s in "$OUT"/*.cdx.json; do
+            case "$s" in *.vex.cdx.json) continue;; esac
+            name=$(basename "$s" .cdx.json)
+            cra-robot vex "$s" -o "$OUT" --osv-cmd "$(command -v osv-scanner)" --osv-api-cache "$RUNNER_TEMP/cra-robot-cache/osv-api" \
+              --sarif "$OUT/sarif/$name.vex.sarif"
+          done
+
+      - name: SROS2 audit (read-only; the pass/fail gate is the last step)
+        if: ${{ inputs.sros2-path != '' }}
+        shell: bash
+        env:
+          SROS2_PATH: ${{ inputs.sros2-path }}
+        run: |
+          set -uo pipefail
+          rc=0
+          # exit 1 means findings, 2 means a case could not be audited to the end
+          mkdir -p "$OUT/sarif"
+          cra-robot audit-sros2 "$SROS2_PATH" --format json -o "$OUT/sros2-findings.json" --sarif "$OUT/sarif/sros2.sarif" --sarif-root "$GITHUB_WORKSPACE" || rc=$?
+          echo "audit-sros2 exit $rc"
+          echo "$rc" > "$RUNNER_TEMP/sros2-exit"
+
+      - name: Technical file (Markdown + HTML, evidence-linked)
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          TARGET: ${{ inputs.path || '.' }}
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ -f "$OUT/sros2-findings.json" ]; then extra+=(--sros2-findings "$OUT/sros2-findings.json"); fi
+          cra-robot techfile "$TARGET" --bundle "$OUT" -o "$OUT/techfile" "${extra[@]}"
+
+      - name: Upload evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cra-robot-evidence
+          path: cra-robot-evidence
+          if-no-files-found: error
+
+      - name: SROS2 gate (after the upload)
+        if: ${{ always() && inputs.sros2-path != '' }}
+        shell: bash
+        env:
+          FAIL_ON_FINDINGS: ${{ inputs.fail-on-sros2-findings }}
+        run: |
+          set -euo pipefail
+          rc=$(cat "$RUNNER_TEMP/sros2-exit" 2>/dev/null || echo missing)
+          echo "audit-sros2 exit: $rc"
+          if [ "$rc" = missing ]; then echo "::error::the SROS2 audit did not run to the end"; exit 2; fi
+          if [ "$rc" -gt 1 ]; then echo "::error::the SROS2 audit could not finish (exit $rc)"; exit "$rc"; fi
+          if [ "$rc" -eq 1 ] && [ "$FAIL_ON_FINDINGS" = "true" ]; then echo "::error::SROS2 findings (see sros2-findings.json in the evidence artifact)"; exit 1; fi

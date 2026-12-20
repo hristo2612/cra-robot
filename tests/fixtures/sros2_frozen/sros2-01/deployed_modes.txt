@@ -1,0 +1,16 @@
+# Deployed permission bits of every regular file in this case (stat -c '%04a %n', path relative to the case).
+# Git and the oracle freeze do not keep mode bits; auditors read modes from this file.
+0644 docker-compose.yml
+0644 keystore/enclaves/governance.p7s
+0644 keystore/enclaves/governance.xml
+0644 keystore/enclaves/talker_listener/listener/cert.pem
+0600 keystore/enclaves/talker_listener/listener/key.pem
+0644 keystore/enclaves/talker_listener/listener/permissions.p7s
+0644 keystore/enclaves/talker_listener/listener/permissions.xml
+0644 keystore/enclaves/talker_listener/talker/cert.pem
+0600 keystore/enclaves/talker_listener/talker/key.pem
+0644 keystore/enclaves/talker_listener/talker/permissions.p7s
+0644 keystore/enclaves/talker_listener/talker/permissions.xml
+0600 keystore/private/ca.key.pem
+0644 keystore/public/ca.cert.pem
+0644 policy.xml

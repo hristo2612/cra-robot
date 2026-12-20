@@ -1,0 +1,17 @@
+services:
+  talker:
+    build: .
+    command: ros2 run demo_nodes_cpp talker --ros-args --enclave /talker_listener/talker
+    network_mode: host
+    environment:
+      ROS_SECURITY_KEYSTORE: /ros/keystore
+    volumes:
+      - ./keystore:/ros/keystore:ro
+  listener:
+    build: .
+    command: ros2 run demo_nodes_cpp listener --ros-args --enclave /talker_listener/listener
+    network_mode: host
+    environment:
+      ROS_SECURITY_KEYSTORE: /ros/keystore
+    volumes:
+      - ./keystore:/ros/keystore:ro

@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<launch>
+  <set_env name="ROS_SECURITY_ENABLE" value="true"/>
+  <set_env name="ROS_SECURITY_STRATEGY" value="enforce"/>
+  <set_env name="ROS_SECURITY_KEYSTORE" value="keystore"/>
+  <node pkg="demo_nodes_cpp" exec="talker" name="talker" ros_args="--enclave /talker_listener/talker"/>
+</launch>

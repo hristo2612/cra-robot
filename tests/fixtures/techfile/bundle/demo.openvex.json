@@ -1,0 +1,59 @@
+{
+ "@context": "https://openvex.dev/ns/v0.2.0",
+ "@id": "https://cra-robot.invalid/vex/demo",
+ "author": "test",
+ "timestamp": "2026-12-19T09:00:00Z",
+ "version": 1,
+ "statements": [
+  {
+   "vulnerability": {
+    "name": "CVE-2026-0001"
+   },
+   "products": [
+    {
+     "@id": "pkg:github/acme/demo_robot@1111111111111111111111111111111111111111",
+     "subcomponents": [
+      {
+       "@id": "pkg:pypi/requests@2.0.0"
+      }
+     ]
+    }
+   ],
+   "status": "under_investigation"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-0002"
+   },
+   "products": [
+    {
+     "@id": "pkg:github/acme/demo_robot@1111111111111111111111111111111111111111",
+     "subcomponents": [
+      {
+       "@id": "pkg:deb/ubuntu/libfoo@1.0"
+      }
+     ]
+    }
+   ],
+   "status": "under_investigation"
+  },
+  {
+   "vulnerability": {
+    "name": "GHSA-aaaa-bbbb-cccc"
+   },
+   "products": [
+    {
+     "@id": "pkg:github/acme/demo_robot@1111111111111111111111111111111111111111",
+     "subcomponents": [
+      {
+       "@id": "pkg:github/actions/checkout@v4"
+      }
+     ]
+    }
+   ],
+   "status": "not_affected",
+   "justification": "component_not_present",
+   "impact_statement": "CI only"
+  }
+ ]
+}

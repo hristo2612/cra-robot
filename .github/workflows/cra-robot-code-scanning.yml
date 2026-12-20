@@ -1,0 +1,63 @@
+# Opt-in companion of cra-robot.yml: upload its SARIF 2.1.0 files to GitHub
+# code scanning (Security tab), so SROS2 findings and known vulnerabilities show
+# up as code scanning alerts with stable fingerprints.
+#
+# It is a separate workflow because the upload needs security-events: write.
+# GitHub never lets a called workflow ask for more than its caller grants, so
+# cra-robot.yml keeps contents: read and works for every caller; only callers
+# that want code scanning call this one and grant the permission:
+#
+#   jobs:
+#     cra:
+#       uses: <owner>/cra-robot/.github/workflows/cra-robot.yml@<commit sha>
+#       with: { cra-robot-spec: "git+https://github.com/<owner>/cra-robot@<commit sha>" }
+#     code-scanning:
+#       needs: cra
+#       if: ${{ always() }}
+#       permissions: { contents: read, actions: read, security-events: write }
+#       uses: <owner>/cra-robot/.github/workflows/cra-robot-code-scanning.yml@<commit sha>
+#
+# Each SARIF file carries its own runs[].automationDetails.id (cra-robot/vex-<name>/,
+# cra-robot/audit-sros2/), so the uploads never overwrite each other.
+# Third-party actions are pinned by commit SHA (the tag is in the comment).
+name: cra-robot code scanning
+
+on:
+  workflow_call:
+    inputs:
+      artifact-name:
+        description: Name of the evidence artifact cra-robot.yml uploaded
+        type: string
+        default: cra-robot-evidence
+
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Download the evidence artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.artifact-name }}
+          path: cra-robot-evidence
+
+      - name: Check the SARIF files
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(cra-robot-evidence/sarif/*.sarif)
+          if [ ${#files[@]} -eq 0 ]; then echo "::error::no SARIF files in the evidence artifact (cra-robot.yml writes sarif/*.sarif)"; exit 1; fi
+          for f in "${files[@]}"; do
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["version"]=="2.1.0", "not SARIF 2.1.0"; print(sys.argv[1], sum(len(r.get("results",[])) for r in d["runs"]), "results")' "$f"
+          done
+
+      - name: Upload SARIF to GitHub code scanning
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: cra-robot-evidence/sarif

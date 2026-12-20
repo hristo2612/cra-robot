@@ -1,0 +1,577 @@
+{
+  "reference_date": "2026-12-19T00:00:00Z",
+  "fixtures": {
+    "cert-expired-ca-signatures-still-valid": {
+      "expected": [
+        "SROS2-CERT-EXPIRED"
+      ],
+      "fires": [
+        "SROS2-CERT-EXPIRED"
+      ],
+      "lookalike_for": [
+        "SROS2-P7S-MISMATCH"
+      ],
+      "about": "The CA certificate expired in November. Signatures made with it still verify (time checks are off), so only the expiry is reported."
+    },
+    "cert-expired-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-CERT-EXPIRED",
+        "SROS2-CERT-EXPIRING"
+      ],
+      "about": "Expired certificates only outside the judged files (archive/, a .bak and a .crt in the keystore); a keystore certificate ending 31 days after the reference date."
+    },
+    "cert-expired-one-second-ago": {
+      "expected": [
+        "SROS2-CERT-EXPIRED"
+      ],
+      "fires": [
+        "SROS2-CERT-EXPIRED"
+      ],
+      "lookalike_for": [],
+      "about": "The talker certificate ended at 2026-12-18T23:59:59Z, one second before the reference date; its grant still runs to 2036."
+    },
+    "cert-expiring-30-days-plus-1s": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-CERT-EXPIRED",
+        "SROS2-CERT-EXPIRING"
+      ],
+      "about": "The listener certificate ends one second after the 30-day window (2027-01-18T00:00:01Z)."
+    },
+    "cert-expiring-at-30-days": {
+      "expected": [
+        "SROS2-CERT-EXPIRING"
+      ],
+      "fires": [
+        "SROS2-CERT-EXPIRING"
+      ],
+      "lookalike_for": [],
+      "about": "The CA certificate ends exactly 30 days after the reference date (2027-01-18T00:00:00Z): still inside the window."
+    },
+    "cert-expiring-on-reference-instant": {
+      "expected": [
+        "SROS2-CERT-EXPIRING"
+      ],
+      "fires": [
+        "SROS2-CERT-EXPIRING"
+      ],
+      "lookalike_for": [
+        "SROS2-CERT-EXPIRED"
+      ],
+      "about": "The listener certificate ends exactly on the reference instant: not before it, so expiring, not expired."
+    },
+    "clean-baseline": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-CERT-EXPIRED",
+        "SROS2-CERT-EXPIRING",
+        "SROS2-ENV-DISABLED",
+        "SROS2-ENV-KEYSTORE-MISMATCH",
+        "SROS2-ENV-PERMISSIVE",
+        "SROS2-GOV-NO-ACCESS-CONTROL",
+        "SROS2-GOV-NO-AUTH",
+        "SROS2-GOV-NO-ENCRYPT",
+        "SROS2-GRANT-EXPIRED",
+        "SROS2-KEY-PERMS",
+        "SROS2-P7S-MISMATCH",
+        "SROS2-P7S-MISSING",
+        "SROS2-PERM-DEFAULT-ALLOW",
+        "SROS2-PERM-WILDCARD"
+      ],
+      "about": "Hardened keystore with all three runtime files; nothing to report."
+    },
+    "env-disabled-dockerfile": {
+      "expected": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "fires": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "lookalike_for": [],
+      "about": "The only runtime file is a Dockerfile whose image sets ROS_SECURITY_ENABLE=false; a plain docker run starts with security off."
+    },
+    "env-disabled-launch-capital-true": {
+      "expected": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "fires": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "lookalike_for": [],
+      "about": "A launch file sets ROS_SECURITY_ENABLE to \"True\"; rcl compares with strcmp, so security stays off."
+    },
+    "env-disabled-launch-py": {
+      "expected": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "fires": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "lookalike_for": [],
+      "about": "A Python launch file sets ROS_SECURITY_ENABLE to 'false' with SetEnvironmentVariable."
+    },
+    "env-disabled-launch-yaml": {
+      "expected": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "fires": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "lookalike_for": [],
+      "about": "A YAML launch file sets ROS_SECURITY_ENABLE to \"false\"."
+    },
+    "env-disabled-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-ENV-DISABLED",
+        "SROS2-ENV-KEYSTORE-MISMATCH",
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "about": "'false' appears only in comments and in other variables; ENABLE is set in an indented env line, in a compose list entry, as an unquoted compose true and next to a commented-out launch element."
+    },
+    "env-disabled-one-compose-service": {
+      "expected": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "fires": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "lookalike_for": [],
+      "about": "The talker service is fine; the listener service has ROS_SECURITY_ENABLE commented out."
+    },
+    "env-disabled-quoted-true": {
+      "expected": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "fires": [
+        "SROS2-ENV-DISABLED"
+      ],
+      "lookalike_for": [
+        "SROS2-ENV-KEYSTORE-MISMATCH",
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "about": "runtime.env has ROS_SECURITY_ENABLE=\"true\": env files keep the quotes, so rcl sees security off. Strategy and keystore are also wrong but are not reported for a disabled context."
+    },
+    "env-dockerfile-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-ENV-DISABLED",
+        "SROS2-ENV-KEYSTORE-MISMATCH",
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "about": "A builder stage and a comment set ENABLE=false, the final stage sets it over a continued ENV line; ${KS:-/ros/keystore} falls back to the copied keystore; compose services built from a dev image with security off turn it on themselves."
+    },
+    "env-enabled-by-built-image": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-ENV-DISABLED",
+        "SROS2-ENV-KEYSTORE-MISMATCH",
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "about": "The compose services set only the keystore; security and Enforce come from the image they are built from."
+    },
+    "env-keystore-bad-override-shadows-launch-enclave": {
+      "expected": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "fires": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "lookalike_for": [],
+      "about": "Every node names a real enclave, but ROS_SECURITY_ENCLAVE_OVERRIDE=/talker_listener/listner (a typo) wins over --enclave."
+    },
+    "env-keystore-compose-wrong-host-folder": {
+      "expected": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "fires": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "lookalike_for": [],
+      "about": "The variable and the container path agree, but the volume mounts ./keystore_decoy, not ./keystore."
+    },
+    "env-keystore-dockerfile-copy-flattens": {
+      "expected": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "fires": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "lookalike_for": [],
+      "about": "COPY keystore /ros/ copies the keystore's contents into /ros, so /ros/keystore does not exist in the image."
+    },
+    "env-keystore-enclave-case-differs": {
+      "expected": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "fires": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "lookalike_for": [],
+      "about": "--enclave /talker_listener/Talker: enclave names are compared exactly, and only /talker_listener/talker exists."
+    },
+    "env-keystore-launch-py-enclave-typo": {
+      "expected": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "fires": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "lookalike_for": [],
+      "about": "A Python launch file names --enclave /talker_listener/listner in ros_arguments; no such enclave."
+    },
+    "env-keystore-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "about": "Keystore reached through a link (current), through ./keystore/../keystore, through a mounted parent folder and a long-form bind mount; an empty override beside a valid --enclave; a valid override beside a --enclave that does not exist."
+    },
+    "env-keystore-override-from-built-image": {
+      "expected": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "fires": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "lookalike_for": [],
+      "about": "Both compose services are built from the Dockerfile here and look right on their own, but the image sets ROS_SECURITY_ENCLAVE_OVERRIDE=/talker_listener/listner (a typo), which wins over --enclave."
+    },
+    "env-keystore-points-into-enclaves": {
+      "expected": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "fires": [
+        "SROS2-ENV-KEYSTORE-MISMATCH"
+      ],
+      "lookalike_for": [],
+      "about": "ROS_SECURITY_KEYSTORE=keystore/enclaves: one level too deep, rcl would look for enclaves/enclaves."
+    },
+    "env-launch-py-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-ENV-DISABLED",
+        "SROS2-ENV-KEYSTORE-MISMATCH",
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "about": "'false' only in a comment, a docstring and a plain Python variable; keyword arguments and a value split into a list; a second launch file sets no security variable and inherits them."
+    },
+    "env-launch-yaml-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-ENV-DISABLED",
+        "SROS2-ENV-KEYSTORE-MISMATCH",
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "about": "Security variables set inside a group, a commented-out set_env with 'false', flow-style mappings and an unquoted true."
+    },
+    "env-permissive-launch-yaml": {
+      "expected": [
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "fires": [
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "lookalike_for": [],
+      "about": "A YAML launch file enables security but sets ROS_SECURITY_STRATEGY to Permissive."
+    },
+    "env-permissive-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-ENV-DISABLED",
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "about": "'Permissive' appears only in comments and in another variable; the real strategy is Enforce (quoted in compose)."
+    },
+    "env-permissive-strategy-commented-out": {
+      "expected": [
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "fires": [
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "lookalike_for": [],
+      "about": "Security is enabled in the launch file, but the ROS_SECURITY_STRATEGY line is commented out: rcl falls back to Permissive."
+    },
+    "env-permissive-uppercase-one-service": {
+      "expected": [
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "fires": [
+        "SROS2-ENV-PERMISSIVE"
+      ],
+      "lookalike_for": [],
+      "about": "One compose service has ROS_SECURITY_STRATEGY: ENFORCE; only the exact word Enforce enforces."
+    },
+    "gov-no-access-control-after-prefix-rule": {
+      "expected": [
+        "SROS2-GOV-NO-ACCESS-CONTROL"
+      ],
+      "fires": [
+        "SROS2-GOV-NO-ACCESS-CONTROL"
+      ],
+      "lookalike_for": [],
+      "about": "rt/debug with read access control off comes after rt/* (not after * and not the same expression), so the rule counts as effective."
+    },
+    "gov-no-access-control-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-GOV-NO-ACCESS-CONTROL",
+        "SROS2-GOV-NO-AUTH",
+        "SROS2-GOV-NO-ENCRYPT"
+      ],
+      "about": "Access control is off only in a topic rule after *, in a shadowed second rule for domain 0, and in a comment."
+    },
+    "gov-no-auth-join-off": {
+      "expected": [
+        "SROS2-GOV-NO-AUTH"
+      ],
+      "fires": [
+        "SROS2-GOV-NO-AUTH"
+      ],
+      "lookalike_for": [],
+      "about": "enable_join_access_control false in the only domain rule."
+    },
+    "gov-no-auth-open-range-second-rule": {
+      "expected": [
+        "SROS2-GOV-NO-ACCESS-CONTROL",
+        "SROS2-GOV-NO-AUTH",
+        "SROS2-GOV-NO-ENCRYPT"
+      ],
+      "fires": [
+        "SROS2-GOV-NO-ACCESS-CONTROL",
+        "SROS2-GOV-NO-AUTH",
+        "SROS2-GOV-NO-ENCRYPT"
+      ],
+      "lookalike_for": [],
+      "about": "Rule 1 covers domain 0 only. Rule 2 (id_range from 0, no max) is weak and still governs domains 1 to 232."
+    },
+    "gov-no-auth-shadowed-domain-rules": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-GOV-NO-ACCESS-CONTROL",
+        "SROS2-GOV-NO-AUTH",
+        "SROS2-GOV-NO-ENCRYPT"
+      ],
+      "about": "Fully weak domain rules that can never be selected: ids 2-6 and id 0 are already covered by the union of earlier rules (0-3 and 4-10)."
+    },
+    "gov-no-encrypt-liveliness-none": {
+      "expected": [
+        "SROS2-GOV-NO-ENCRYPT"
+      ],
+      "fires": [
+        "SROS2-GOV-NO-ENCRYPT"
+      ],
+      "lookalike_for": [],
+      "about": "liveliness_protection_kind NONE in the only domain rule."
+    },
+    "gov-no-encrypt-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-GOV-NO-ACCESS-CONTROL",
+        "SROS2-GOV-NO-ENCRYPT"
+      ],
+      "about": "SIGN on discovery/liveliness/rtps, ENCRYPT_WITH_ORIGIN_AUTHENTICATION on metadata, NONE in a comment, and weak topic rules that are shadowed (same expression earlier, or after *)."
+    },
+    "gov-no-encrypt-weak-rule-first": {
+      "expected": [
+        "SROS2-GOV-NO-ENCRYPT"
+      ],
+      "fires": [
+        "SROS2-GOV-NO-ENCRYPT"
+      ],
+      "lookalike_for": [],
+      "about": "A topic rule for rt/legacy with data_protection_kind SIGN sits before the strong * rule, so it is the one that applies."
+    },
+    "grant-expired-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-GRANT-EXPIRED"
+      ],
+      "about": "not_after 2026-12-18T23:30:00-02:00 (= 19 Dec 01:30Z, still valid), a grant ending exactly on the reference instant, an old date in a comment."
+    },
+    "grant-expired-zone-offset": {
+      "expected": [
+        "SROS2-GRANT-EXPIRED"
+      ],
+      "fires": [
+        "SROS2-GRANT-EXPIRED"
+      ],
+      "lookalike_for": [],
+      "about": "not_after 2026-12-19T01:30:00+02:00 reads like the reference day but is 2026-12-18T23:30Z: expired."
+    },
+    "key-perms-ca-key-other-execute": {
+      "expected": [
+        "SROS2-KEY-PERMS"
+      ],
+      "fires": [
+        "SROS2-KEY-PERMS"
+      ],
+      "lookalike_for": [],
+      "about": "The CA key is deployed 0601: any 'other' bit counts, here execute."
+    },
+    "key-perms-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-KEY-PERMS"
+      ],
+      "about": "Keys at 0640 and 0400 (no 'other' bit), certificates at 0644, and world-readable key-like files that are not keystore keys (archive/key.pem, keystore/private/notes.key.pem.txt)."
+    },
+    "key-perms-other-read": {
+      "expected": [
+        "SROS2-KEY-PERMS"
+      ],
+      "fires": [
+        "SROS2-KEY-PERMS"
+      ],
+      "lookalike_for": [],
+      "about": "The talker's key.pem is deployed 0604: no group access, but readable by everyone else."
+    },
+    "p7s-mismatch-foreign-ca": {
+      "expected": [
+        "SROS2-P7S-MISMATCH"
+      ],
+      "fires": [
+        "SROS2-P7S-MISMATCH"
+      ],
+      "lookalike_for": [],
+      "about": "permissions.p7s signs the right text, but with another keystore's CA."
+    },
+    "p7s-mismatch-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-P7S-MISMATCH",
+        "SROS2-P7S-MISSING"
+      ],
+      "about": "Separate identity and permissions CAs; every document signed again by another tool (other S/MIME headers and boundary), one of them as an opaque, non-detached signature. All verify and match."
+    },
+    "p7s-mismatch-not-smime": {
+      "expected": [
+        "SROS2-P7S-MISMATCH"
+      ],
+      "fires": [
+        "SROS2-P7S-MISMATCH"
+      ],
+      "lookalike_for": [],
+      "about": "permissions.p7s is just a copy of permissions.xml: not a signature at all."
+    },
+    "p7s-mismatch-xml-edited-after-signing": {
+      "expected": [
+        "SROS2-P7S-MISMATCH"
+      ],
+      "fires": [
+        "SROS2-P7S-MISMATCH"
+      ],
+      "lookalike_for": [],
+      "about": "governance.xml was edited after signing (<id>0</id> became an equal id_range): same meaning, different text."
+    },
+    "p7s-missing-dangling-enclave-link": {
+      "expected": [
+        "SROS2-P7S-MISSING"
+      ],
+      "fires": [
+        "SROS2-P7S-MISSING"
+      ],
+      "lookalike_for": [],
+      "about": "The root governance.p7s exists, but the talker's link points at a file that is not there."
+    },
+    "p7s-missing-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-P7S-MISMATCH",
+        "SROS2-P7S-MISSING"
+      ],
+      "about": "An enclave governance.p7s that is a regular copy, one reached through two links, and a folder without cert.pem (not an enclave) that has no .p7s at all."
+    },
+    "p7s-missing-root-governance": {
+      "expected": [
+        "SROS2-P7S-MISSING"
+      ],
+      "fires": [
+        "SROS2-P7S-MISSING"
+      ],
+      "lookalike_for": [],
+      "about": "keystore/enclaves/governance.p7s was deleted, so the root file is missing and both enclave links dangle."
+    },
+    "perm-default-allow-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-GRANT-EXPIRED",
+        "SROS2-PERM-DEFAULT-ALLOW",
+        "SROS2-PERM-WILDCARD"
+      ],
+      "about": "default ALLOW only in an XML comment and in grants for near-miss subjects (/talker_listener/talker2, /talker_listener/Talker)."
+    },
+    "perm-default-allow-signed-only": {
+      "expected": [
+        "SROS2-P7S-MISMATCH",
+        "SROS2-PERM-DEFAULT-ALLOW"
+      ],
+      "fires": [
+        "SROS2-P7S-MISMATCH",
+        "SROS2-PERM-DEFAULT-ALLOW"
+      ],
+      "lookalike_for": [],
+      "about": "permissions.xml says DENY, the signed copy says ALLOW: the robot loads the signed one."
+    },
+    "perm-default-allow-spaced-subject": {
+      "expected": [
+        "SROS2-PERM-DEFAULT-ALLOW"
+      ],
+      "fires": [
+        "SROS2-PERM-DEFAULT-ALLOW"
+      ],
+      "lookalike_for": [],
+      "about": "The enclave's grant is written 'CN = /talker_listener/talker' (spaces around =) and ends in default ALLOW."
+    },
+    "perm-wildcard-lookalikes": {
+      "expected": [],
+      "fires": [],
+      "lookalike_for": [
+        "SROS2-GRANT-EXPIRED",
+        "SROS2-PERM-DEFAULT-ALLOW",
+        "SROS2-PERM-WILDCARD"
+      ],
+      "about": "Wildcards only in a deny_rule, in an XML comment, in data_tags, in policy.xml and in another subject's (expired, default-ALLOW) grant."
+    },
+    "perm-wildcard-partition": {
+      "expected": [
+        "SROS2-PERM-WILDCARD"
+      ],
+      "fires": [
+        "SROS2-PERM-WILDCARD"
+      ],
+      "lookalike_for": [],
+      "about": "Literal topics, but the publish criterion is open to every partition matching warehouse-*."
+    },
+    "perm-wildcard-relay-bracket": {
+      "expected": [
+        "SROS2-PERM-WILDCARD"
+      ],
+      "fires": [
+        "SROS2-PERM-WILDCARD"
+      ],
+      "lookalike_for": [],
+      "about": "A relay criterion with a bracket expression, rt/robot[12]/cmd."
+    }
+  }
+}

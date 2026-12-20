@@ -1,0 +1,20 @@
+# Deployed permission bits of every regular file in this case (stat -c '%04a %n', path relative to the case).
+# Git and the oracle freeze do not keep mode bits; auditors read modes from this file.
+0644 keystore/enclaves/governance.p7s
+0644 keystore/enclaves/governance.xml
+0644 keystore/enclaves/robot/bt_navigator/cert.pem
+0600 keystore/enclaves/robot/bt_navigator/key.pem
+0644 keystore/enclaves/robot/bt_navigator/permissions.p7s
+0644 keystore/enclaves/robot/bt_navigator/permissions.xml
+0644 keystore/enclaves/robot/controller_server/cert.pem
+0600 keystore/enclaves/robot/controller_server/key.pem
+0644 keystore/enclaves/robot/controller_server/permissions.p7s
+0644 keystore/enclaves/robot/controller_server/permissions.xml
+0644 keystore/enclaves/robot/map_server/cert.pem
+0600 keystore/enclaves/robot/map_server/key.pem
+0644 keystore/enclaves/robot/map_server/permissions.p7s
+0644 keystore/enclaves/robot/map_server/permissions.xml
+0600 keystore/private/ca.key.pem
+0644 keystore/public/ca.cert.pem
+0644 launch/navigation.launch.xml
+0644 policy.xml

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<policy version="0.2.0">
+  <enclaves>
+    <enclave path="/talker_listener/talker">
+      <profiles>
+        <profile ns="/" node="talker">
+          <topics publish="DENY" subscribe="DENY">
+            <topic>*</topic>
+          </topics>
+          <topics publish="ALLOW">
+            <topic>chatter</topic>
+            <topic>rosout</topic>
+          </topics>
+        </profile>
+      </profiles>
+    </enclave>
+    <enclave path="/talker_listener/listener">
+      <profiles>
+        <profile ns="/" node="listener">
+          <topics publish="DENY" subscribe="DENY">
+            <topic>*</topic>
+          </topics>
+          <topics subscribe="ALLOW">
+            <topic>chatter</topic>
+          </topics>
+          <topics publish="ALLOW">
+            <topic>rosout</topic>
+          </topics>
+        </profile>
+      </profiles>
+    </enclave>
+  </enclaves>
+</policy>

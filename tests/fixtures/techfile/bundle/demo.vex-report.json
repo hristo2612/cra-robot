@@ -1,0 +1,33 @@
+{
+ "pairs": 3,
+ "unique_vulnerabilities": 3,
+ "status_counts": {
+  "not_affected": 1,
+  "under_investigation": 2
+ },
+ "unmatched_count": 0,
+ "coverage": {
+  "components": 4,
+  "checkable": 3,
+  "checked": 3,
+  "checkable_not_checked": 0,
+  "not_checkable": 1,
+  "checked_by": {
+   "OSV by Ubuntu source package": 1,
+   "osv-scanner, PyPI": 1,
+   "osv-scanner, GitHub Actions": 1
+  },
+  "not_checkable_by_reason": {
+   "no package URL (name not resolved)": 1
+  },
+  "osv_scanner_listed_every_package": true,
+  "ubuntu_by_source_package": {
+   "binary_packages": 1,
+   "source_packages": 1,
+   "queried": 1,
+   "with_records": 1,
+   "records": 1
+  },
+  "note": "Checked means OSV was asked about this package version at the time of the run. An empty result for a component that was not checked is not a clean result: it is unknown."
+ }
+}

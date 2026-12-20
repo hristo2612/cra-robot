@@ -1,0 +1,2 @@
+FROM ros:jazzy-ros-base
+ENV ROS_SECURITY_ENABLE=true ROS_SECURITY_STRATEGY=Enforce

@@ -1,0 +1,24 @@
+[
+ {
+  "case": "robot",
+  "code": "SROS2-ENV-KEYSTORE-MISMATCH",
+  "file": "docker-compose.yml",
+  "message": "A runtime context points at a keystore or an enclave that is not the one in this project.",
+  "evidence": [
+   "docker-compose.yml: service talker: ROS_SECURITY_KEYSTORE=/opt/ros/sros2_keystore is not on any volume of the service",
+   "docker-compose.yml: service listener: ROS_SECURITY_KEYSTORE=/opt/ros/sros2_keystore is not on any volume of the service"
+  ]
+ },
+ {
+  "case": "robot",
+  "code": "SROS2-GOV-NO-ENCRYPT",
+  "file": "keystore/enclaves/governance.xml",
+  "message": "An effective governance rule leaves traffic unencrypted or switches a protection off.",
+  "evidence": [
+   "keystore/enclaves/governance.xml: domain_rule 1 (domains 0): rtps_protection_kind is NONE",
+   "keystore/enclaves/governance.xml: domain_rule 1 (domains 0), topic_rule \"*\": enable_discovery_protection is false",
+   "keystore/enclaves/governance.p7s: signed document: domain_rule 1 (domains 0): rtps_protection_kind is NONE",
+   "keystore/enclaves/governance.p7s: signed document: domain_rule 1 (domains 0), topic_rule \"*\": enable_discovery_protection is false"
+  ]
+ }
+]

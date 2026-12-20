@@ -1,0 +1,29 @@
+[
+ {
+  "case": "demo",
+  "code": "SROS2-GOV-NO-ENCRYPT",
+  "file": "keystore/enclaves/governance.xml",
+  "message": "m",
+  "evidence": [
+   "governance.xml: rtps_protection_kind is NONE"
+  ]
+ },
+ {
+  "case": "demo",
+  "code": "SROS2-PERM-DEFAULT-ALLOW",
+  "file": "keystore/enclaves/demo/permissions.xml",
+  "message": "m",
+  "evidence": [
+   "permissions.xml: default ALLOW"
+  ]
+ },
+ {
+  "case": "demo",
+  "code": "SROS2-ENV-DISABLED",
+  "file": "launch/env",
+  "message": "m",
+  "evidence": [
+   "launch/env: ROS_SECURITY_ENABLE unset"
+  ]
+ }
+]

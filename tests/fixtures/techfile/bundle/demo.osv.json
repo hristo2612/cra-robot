@@ -1,0 +1,55 @@
+{
+ "results": [
+  {
+   "packages": [
+    {
+     "package": {
+      "name": "requests",
+      "version": "2.0.0",
+      "ecosystem": "PyPI"
+     },
+     "vulnerabilities": [
+      {
+       "id": "CVE-2026-0001"
+      },
+      {
+       "id": "PYSEC-2026-1"
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "libfoo",
+      "version": "1.0",
+      "ecosystem": "Ubuntu:24.04"
+     },
+     "vulnerabilities": [
+      {
+       "id": "CVE-2026-0002"
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "checkout",
+      "version": "v4",
+      "ecosystem": "GitHub Actions"
+     },
+     "vulnerabilities": [
+      {
+       "id": "GHSA-aaaa-bbbb-cccc"
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "clean",
+      "version": "1",
+      "ecosystem": "PyPI"
+     },
+     "vulnerabilities": []
+    }
+   ]
+  }
+ ]
+}

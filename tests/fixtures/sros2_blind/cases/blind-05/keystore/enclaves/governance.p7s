@@ -1,0 +1,62 @@
+MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/x-pkcs7-signature"; micalg="sha-256"; boundary="----62309CE66E8817D2773B15472EFCAE0A"
+
+This is an S/MIME signed message
+
+------62309CE66E8817D2773B15472EFCAE0A
+Content-Type: text/plain
+
+<?xml version="1.0" encoding="UTF-8"?>
+<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.omg.org/spec/DDS-Security/20170801/omg_shared_ca_governance.xsd">
+  <domain_access_rules>
+    <domain_rule>
+      <domains>
+        <id_range>
+          <min>0</min>
+          <max>230</max>
+        </id_range>
+      </domains>
+      <allow_unauthenticated_participants>false</allow_unauthenticated_participants>
+      <enable_join_access_control>true</enable_join_access_control>
+      <discovery_protection_kind>ENCRYPT</discovery_protection_kind>
+      <liveliness_protection_kind>ENCRYPT</liveliness_protection_kind>
+      <rtps_protection_kind>SIGN</rtps_protection_kind>
+      <topic_access_rules>
+        <topic_rule>
+          <topic_expression>*</topic_expression>
+          <enable_discovery_protection>true</enable_discovery_protection>
+          <enable_liveliness_protection>true</enable_liveliness_protection>
+          <enable_read_access_control>true</enable_read_access_control>
+          <enable_write_access_control>true</enable_write_access_control>
+          <metadata_protection_kind>ENCRYPT</metadata_protection_kind>
+          <data_protection_kind>ENCRYPT</data_protection_kind>
+        </topic_rule>
+      </topic_access_rules>
+    </domain_rule>
+  </domain_access_rules>
+</dds>
+
+------62309CE66E8817D2773B15472EFCAE0A
+Content-Type: application/x-pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+
+MIIC7gYJKoZIhvcNAQcCoIIC3zCCAtsCAQExDzANBglghkgBZQMEAgEFADALBgkq
+hkiG9w0BBwGgggFnMIIBYzCCAQmgAwIBAgIUYalOtlmOA2RSlUJARrD1aeEQh/Iw
+CgYIKoZIzj0EAwIwFjEUMBIGA1UEAwwLc3JvczJ0ZXN0Q0EwHhcNMjYwMTAxMDAw
+MDAwWhcNMzYwMTAxMDAwMDAwWjAWMRQwEgYDVQQDDAtzcm9zMnRlc3RDQTBZMBMG
+ByqGSM49AgEGCCqGSM49AwEHA0IABMyNiUwSIg3rTIM6pjKnqxIdPb80Lrq8mkoi
+71X8Aw9E+5eHDhIyN7gGwSrDAR7vTOpUYe8Ux/uaQXtoG2PNG6OjNTAzMBIGA1Ud
+EwEB/wQIMAYBAf8CAQEwHQYDVR0OBBYEFB0KVL4G8pJv4dZcoQaCuJRPUsKZMAoG
+CCqGSM49BAMCA0gAMEUCICwPkki/s4FhzWcl0seoPK/NpfVDJ38DXtsfs/E1tjF3
+AiEA3DoA0ttYnADpLqLABjr9gJHoNsF8ze/BdsdqWNXroc8xggFLMIIBRwIBATAu
+MBYxFDASBgNVBAMMC3Nyb3MydGVzdENBAhRhqU62WY4DZFKVQkBGsPVp4RCH8jAN
+BglghkgBZQMEAgEFAKCBrTAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqG
+SIb3DQEJBTEPFw0yNjEyMTkxMDI4MDhaMC8GCSqGSIb3DQEJBDEiBCB7B5VkJLNE
+Ly+4ImxPBqQ2+xaIZZL2lGsy33B2Ly3/qDBCBgkqhkiG9w0BCQ8xNTAzMAsGCWCG
+SAFlAwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAoG
+CCqGSM49BAMCBEcwRQIhAIVinmZ854YoDZRjd3JY2XGhzGb5Xudvp75h8Z2IXTpc
+AiAWLcOqRkd3500XLT4XYk5kzUK2baev6rq/sOkO4nZK2w==
+
+------62309CE66E8817D2773B15472EFCAE0A--
+

@@ -1,0 +1,59 @@
+MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/x-pkcs7-signature"; micalg="sha-256"; boundary="===============0237265890465966140=="
+
+This is an S/MIME signed message
+
+--===============0237265890465966140==
+Content-Type: text/plain
+
+<dds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.omg.org/spec/DDS-SECURITY/20170901/omg_shared_ca_governance.xsd">
+    <domain_access_rules>
+        <domain_rule>
+            <domains>
+              <id>0</id>
+            </domains>
+            <!-- Dev-only override, never deployed:
+                 <allow_unauthenticated_participants>true</allow_unauthenticated_participants>
+                 <rtps_protection_kind>NONE</rtps_protection_kind> -->
+            <allow_unauthenticated_participants>false</allow_unauthenticated_participants>
+            <enable_join_access_control>true</enable_join_access_control>
+            <discovery_protection_kind>ENCRYPT</discovery_protection_kind>
+            <liveliness_protection_kind>ENCRYPT</liveliness_protection_kind>
+            <rtps_protection_kind>SIGN</rtps_protection_kind>
+            <topic_access_rules>
+                <topic_rule>
+                    <topic_expression>*</topic_expression>
+                    <enable_discovery_protection>true</enable_discovery_protection>
+                    <enable_liveliness_protection>true</enable_liveliness_protection>
+                    <enable_read_access_control>true</enable_read_access_control>
+                    <enable_write_access_control>true</enable_write_access_control>
+                    <metadata_protection_kind>ENCRYPT</metadata_protection_kind>
+                    <data_protection_kind>ENCRYPT</data_protection_kind>
+                </topic_rule>
+            </topic_access_rules>
+        </domain_rule>
+    </domain_access_rules>
+</dds>
+
+--===============0237265890465966140==
+Content-Type: application/x-pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+
+MIICsAYJKoZIhvcNAQcCoIICoTCCAp0CAQExDzANBglghkgBZQMEAgEFADALBgkq
+hkiG9w0BBwGgggE+MIIBOjCB4qADAgECAhR0FhFlo6V3eNxbCTRtNU0IqEuPYDAK
+BggqhkjOPQQDAjASMRAwDgYDVQQDDAdzcm9zMkNBMB4XDTI2MTIxODAxMjcwMFoX
+DTM2MTIxNjAxMjcwMFowEjEQMA4GA1UEAwwHc3JvczJDQTBZMBMGByqGSM49AgEG
+CCqGSM49AwEHA0IABOqFGGqEnyEUU1PcBbIlGntD7R9nW6ZqUdxHeN1lS+RKjw64
+bcDB5lxFeGM08l85aRbyB9OoYdzV/PKWdEzRAF+jFjAUMBIGA1UdEwEB/wQIMAYB
+Af8CAQEwCgYIKoZIzj0EAwIDRwAwRAIgaG5aZWpbVS9bPm0T6zXKiD6yifwNZOi/
+aVX418VMe7oCIBQmJwhqCvxYZRamoZRIx9QvhA68W/Qw/ZCoWO+V7rhgMYIBNjCC
+ATICAQEwKjASMRAwDgYDVQQDDAdzcm9zMkNBAhR0FhFlo6V3eNxbCTRtNU0IqEuP
+YDANBglghkgBZQMEAgEFAKCBmzAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
+CSqGSIb3DQEJBTEPFw0yNjEyMTkwMTI3MDFaMC8GCSqGSIb3DQEJBDEiBCCsrbt3
+17vlMUiKTRRsyfRLEMSnVshZYDeM9qRUSbAAbzAwBgkqhkiG9w0BCQ8xIzAhBglg
+hkgBZQMEASoGCWCGSAFlAwQBFgYJYIZIAWUDBAECMAoGCCqGSM49BAMCBEgwRgIh
+AOxxfx6E2GRHYsDxdzDsPDxT2Me5UhdCTOkXzYCYpxt7AiEA2HFtt4pRi7zBY/ah
+0RfEqcCNWi/DRFoXANR9ujZN//A=
+
+--===============0237265890465966140==--

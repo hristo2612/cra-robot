@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<launch>
+  <set_env name="ROS_SECURITY_ENABLE" value="true"/>
+  <set_env name="ROS_SECURITY_STRATEGY" value="Enforce"/>
+  <set_env name="ROS_SECURITY_KEYSTORE" value="keystore"/>
+  <node pkg="nav2_bringup" exec="nav" name="nav" ros_args="--enclave /fleet/robot_2/nav"/>
+  <node pkg="urg_node" exec="urg_node_driver" name="urg_node_driver" ros_args="--enclave /fleet/robot_1/lidar"/>
+</launch>

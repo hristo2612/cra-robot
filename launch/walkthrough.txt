@@ -1,0 +1,181 @@
+$ # cra-robot on TurtleBot4 (ROS 2 Jazzy), pinned commit 7fd29fb. Registry and OSV lookups come from a local cache; osv-scanner runs live.
+$ cra-robot --version
+cra-robot 0.1.0
+[exit 0]
+
+$ cra-robot sbom repos/turtlebot4 -o tb4 --hash-artifacts --hash-git-archives
+[sbom] syft: 3 components
+[sbom] trivy: 0 components
+{
+ "components": 418,
+ "with_field": {
+  "version": 416,
+  "license": 339,
+  "sha512": 412,
+  "filename": 412,
+  "supplier_url": 416,
+  "purl": 416
+ },
+ "purl_types": {
+  "nopurl": 2,
+  "pkg:deb": 409,
+  "pkg:github": 7
+ },
+ "files": {
+  "cyclonedx": "tb4/turtlebot4.cdx.json",
+  "spdx": "tb4/turtlebot4.spdx.json"
+ }
+}
+[exit 0]
+
+$ # VEX: osv-scanner, plus every Ubuntu package looked up by its source package (the way OSV keys them):
+$ cra-robot vex tb4/turtlebot4.cdx.json -o tb4
+{
+ "pairs": 220,
+ "unique_vulnerabilities": 189,
+ "status_counts": {
+  "not_affected": 0,
+  "under_investigation": 220
+ },
+ "unmatched_count": 0,
+ "coverage": {
+  "components": 418,
+  "checkable": 139,
+  "checked": 139,
+  "checkable_not_checked": 0,
+  "not_checkable": 279,
+  "checked_by": {
+   "OSV by Ubuntu source package": 136,
+   "osv-scanner, GitHub Actions": 3
+  },
+  "not_checkable_by_reason": {
+   "ROS apt package (pkg:deb/ros): OSV has no ecosystem for packages.ros.org": 273,
+   "git source tree: no package ecosystem, and cra-robot does not run OSV's git-commit query": 4,
+   "no package URL (name not resolved)": 2
+  },
+  "osv_scanner_listed_every_package": true,
+  "ubuntu_by_source_package": {
+   "binary_packages": 136,
+   "source_packages": 94,
+   "queried": 94,
+   "with_records": 19,
+   "records": 188,
+   "withdrawn_skipped": 1,
+   "records_not_found": [],
+   "no_known_ecosystem": 0,
+   "api": "https://api.osv.dev",
+   "requests": 0,
+   "cache_hits": 188
+  },
+  "note": "Checked means OSV was asked about this package version at the time of the run. An empty result for a component that was not checked is not a clean result: it is unknown."
+ },
+ "sbom": "tb4/turtlebot4.cdx.json",
+ "osv_json": "tb4/turtlebot4.osv.json",
+ "osv_source_json": "tb4/turtlebot4.osv-source.json",
+ "openvex": "tb4/turtlebot4.openvex.json",
+ "cyclonedx_vex": "tb4/turtlebot4.vex.cdx.json"
+}
+cra-robot vex: 139 of 418 components checked against OSV; 279 could not be checked (see coverage in the report). An empty result for those is unknown, not clean.
+[exit 0]
+
+$ # An SROS2 project whose override variable names an enclave that does not exist:
+$ cra-robot audit-sros2 sros2-demo --now 2026-12-19T00:00:00Z
+sros2-demo
+  SROS2-ENV-KEYSTORE-MISMATCH  A runtime context points at a keystore or an enclave that is not the one in this project.
+      launch/talker_listener.launch.xml: launch file: ROS_SECURITY_ENCLAVE_OVERRIDE /talker_listener/listner is not an enclave of the keystore
+
+1 finding in 1 of 1 case (reference date 2026-12-19T00:00:00Z)
+[exit 1]
+
+$ cra-robot techfile repos/turtlebot4 --bundle tb4 -o tb4/techfile
+cra-robot techfile: wrote tb4/techfile/turtlebot4.techfile.md and tb4/techfile/turtlebot4.techfile.html (11 evidence files; 2 EVIDENCE, 10 PARTIAL, 25 GAP)
+[exit 0]
+
+$ # Now the frozen referees (oracle checked by sha256 before each run):
+$ ./judge schema tb4/turtlebot4.cdx.json
+kind: cyclonedx
+schema: CycloneDX 1.6 (bom-1.6.schema.json)
+errors: 0
+result: PASS
+judge-log line: 285
+[exit 0]
+
+$ ./judge schema tb4/turtlebot4.spdx.json
+kind: spdx
+schema: SPDX 2.3 (spdx-2.3-schema.json)
+errors: 0
+result: PASS
+judge-log line: 286
+[exit 0]
+
+$ ./judge bsi tb4/turtlebot4.cdx.json
+sbomqs: sbomqs v2.1.4
+standard: TR-03183-2 (2.0.0)
+score_pct: 98.10
+required_elements_pct: 97.59
+additional_elements_pct: 100.00
+optional_elements_pct: 40.00
+threshold_pct: 85.00
+result: PASS
+FAILING_REQUIRED 5.2.2 associated license x79
+FAILING_REQUIRED 5.2.2 filename x6
+FAILING_REQUIRED 5.2.2 hash value of deployable component x6
+FAILING_REQUIRED 5.2.2 archive property x2
+FAILING_REQUIRED 5.2.2 component creator x2
+FAILING_REQUIRED 5.2.2 component version x2
+FAILING_REQUIRED 5.2.2 executable property x2
+FAILING_REQUIRED 5.2.2 structured property x2
+judge-log line: 287
+[exit 0]
+
+$ ./judge recall turtlebot4 tb4/turtlebot4.cdx.json
+repo: turtlebot4 (commit 7fd29fb420e906f3aca4a904adb54b69b11c7c00)
+rule: recall-rule-v1
+candidate_keys: 413
+missed: 0
+total: 3
+missed_pct: 0.00
+threshold_pct: 5.00
+result: PASS
+judge-log line: 288
+[exit 0]
+
+$ ./judge vex tb4/turtlebot4.openvex.json tb4/turtlebot4.cdx.json
+kind: openvex
+schema_errors: 0
+statements: 220
+bad_statements: 0
+result: PASS
+judge-log line: 289
+[exit 0]
+
+$ ./judge links tb4/techfile/turtlebot4.techfile.md
+evidence_links: 43
+ok: 43
+broken: 0
+mismatched: 0
+undigested: 0
+external_links_not_counted: 5
+ok_pct: 100.00
+result: PASS
+judge-log line: 290
+[exit 0]
+
+$ # The SROS2 auditor on the 30 frozen benchmark cases (labels are not in the copy):
+$ cra-robot audit-sros2 frozen --suite --now 2026-12-19T00:00:00Z --format json -o frozen-findings.json
+cra-robot audit-sros2: 18 findings in 30 cases, written to frozen-findings.json
+[exit 1]
+
+$ ./judge sros2 frozen-findings.json
+benchmark: sros2-frozen-v1 (30 cases, 15 broken, 18 expected findings)
+reference_date: 2026-12-19T00:00:00Z
+reported_findings: 18
+case_precision: 1.0000 (15/15)
+case_recall: 1.0000 (15/15)
+finding_precision: 1.0000 (18/18)
+finding_recall: 1.0000 (18/18)
+threshold: 0.95
+result: PASS
+judge-log line: 291
+[exit 0]
+
